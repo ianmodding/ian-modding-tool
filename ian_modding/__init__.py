@@ -1,7 +1,7 @@
 bl_info = {
     "name": "Ian Modding Tool",
     "author": "Ian Modding",
-    "version": (1, 5, 0),
+    "version": (1, 6, 0),
     "blender": (3, 0, 0),
     "location": "Visualização 3D > Barra lateral (N) > Ian Modding",
     "description": "Cria tesouras, terças, telhado e pilares com medidas ajustáveis e corrige as faces atravessadas",
@@ -11,14 +11,99 @@ bl_info = {
 import bpy
 import bmesh
 from bpy.props import (BoolProperty, FloatProperty, IntProperty,
-                       PointerProperty)
-from bpy.types import Operator, Panel, PropertyGroup
+                       PointerProperty, StringProperty)
+from bpy.types import Operator, Panel, PropertyGroup, AddonPreferences
 from mathutils import Vector
+
+try:
+    from . import licenca
+except ImportError:  # teste fora do Blender
+    import licenca
 
 
 # ---------------------------------------------------------------------------
 # Medidas
 # ---------------------------------------------------------------------------
+
+# ---------------------------------------------------------------------------
+# Licença
+# ---------------------------------------------------------------------------
+
+def _prefs(context):
+    item = context.preferences.addons.get(__package__ or __name__)
+    return item.preferences if item else None
+
+
+def comprador(context):
+    """E-mail do comprador se a licença for válida, senão None."""
+    prefs = _prefs(context)
+    return licenca.verificar(prefs.chave) if prefs else None
+
+
+def licenciado(context):
+    return comprador(context) is not None
+
+
+MSG_SEM_LICENCA = "Ative a licença no painel Ian Modding > Licença"
+
+
+class IM_Preferencias(AddonPreferences):
+    bl_idname = __package__ or __name__
+
+    chave: StringProperty(
+        name="Chave de licença",
+        description="Cole aqui a chave que você recebeu por e-mail")
+
+    def draw(self, context):
+        col = self.layout.column()
+        col.prop(self, "chave")
+        email = licenca.verificar(self.chave)
+        if email:
+            col.label(text="Licenciado para: " + email, icon='CHECKMARK')
+        else:
+            col.label(text="Chave inválida ou vazia", icon='ERROR')
+
+
+class IM_OT_ativar_licenca(Operator):
+    bl_idname = "im.ativar_licenca"
+    bl_label = "Ativar"
+    bl_description = "Confere a chave de licença colada no campo"
+
+    def execute(self, context):
+        if licenciado(context):
+            self.report({'INFO'}, "Licença ativada")
+            try:
+                bpy.ops.wm.save_userpref()
+            except Exception:
+                pass
+            return {'FINISHED'}
+        self.report({'ERROR'}, "Chave inválida. Confira se colou ela inteira")
+        return {'CANCELLED'}
+
+
+class IM_PT_licenca(Panel):
+    bl_label = "Licença"
+    bl_idname = "IM_PT_licenca"
+    bl_space_type = 'VIEW_3D'
+    bl_region_type = 'UI'
+    bl_category = "Ian Modding"
+
+    def draw_header(self, context):
+        self.layout.label(text="", icon='KEYINGSET')
+
+    def draw(self, context):
+        col = self.layout.column(align=True)
+        email = comprador(context)
+        if email:
+            col.label(text="Licenciado para:", icon='CHECKMARK')
+            col.label(text=email)
+            return
+        col.label(text="Cole a chave que você recebeu:")
+        col.prop(_prefs(context), "chave", text="")
+        linha = col.row()
+        linha.scale_y = 1.3
+        linha.operator("im.ativar_licenca", icon='CHECKMARK')
+
 
 class IM_TesouraProps(PropertyGroup):
     largura: FloatProperty(
@@ -413,6 +498,10 @@ class IM_OT_criar_tesouras(Operator):
     bl_options = {'REGISTER', 'UNDO'}
 
     def execute(self, context):
+        if not licenciado(context):
+            self.report({'ERROR'}, MSG_SEM_LICENCA)
+            return {'CANCELLED'}
+
         p = context.scene.im_tesouras
         verts, faces = construir_malha(p)
         criar_pecas(context, "Tesoura", "Tesouras", verts, faces,
@@ -429,6 +518,10 @@ class IM_OT_criar_tercas(Operator):
     bl_options = {'REGISTER', 'UNDO'}
 
     def execute(self, context):
+        if not licenciado(context):
+            self.report({'ERROR'}, MSG_SEM_LICENCA)
+            return {'CANCELLED'}
+
         p = context.scene.im_tercas
 
         tesouras = [o for o in context.selected_objects if o.type == 'MESH']
@@ -468,6 +561,10 @@ class IM_OT_criar_telhado(Operator):
     bl_options = {'REGISTER', 'UNDO'}
 
     def execute(self, context):
+        if not licenciado(context):
+            self.report({'ERROR'}, MSG_SEM_LICENCA)
+            return {'CANCELLED'}
+
         p = context.scene.im_telhado
 
         tesouras = [o for o in context.selected_objects if o.type == 'MESH']
@@ -497,6 +594,10 @@ class IM_OT_criar_pilares(Operator):
     bl_options = {'REGISTER', 'UNDO'}
 
     def execute(self, context):
+        if not licenciado(context):
+            self.report({'ERROR'}, MSG_SEM_LICENCA)
+            return {'CANCELLED'}
+
         p = context.scene.im_pilares
         verts, faces = construir_pilar(p)
         criar_pecas(context, "Pilar", "Pilares", verts, faces,
@@ -592,6 +693,10 @@ class IM_OT_corrigir_faces(Operator):
         return any(o.type == 'MESH' for o in context.selected_objects)
 
     def execute(self, context):
+        if not licenciado(context):
+            self.report({'ERROR'}, MSG_SEM_LICENCA)
+            return {'CANCELLED'}
+
         sair_do_modo_edicao(context)
 
         originais = [o for o in context.selected_objects if o.type == 'MESH']
@@ -631,6 +736,10 @@ class IM_PT_tesouras(Panel):
     bl_space_type = 'VIEW_3D'
     bl_region_type = 'UI'
     bl_category = "Ian Modding"
+
+    @classmethod
+    def poll(cls, context):
+        return licenciado(context)
 
     def draw_header(self, context):
         self.layout.label(text="", icon='MOD_LATTICE')
@@ -722,6 +831,10 @@ class IM_PT_tercas(Panel):
     bl_region_type = 'UI'
     bl_category = "Ian Modding"
 
+    @classmethod
+    def poll(cls, context):
+        return licenciado(context)
+
     def draw_header(self, context):
         self.layout.label(text="", icon='ALIGN_JUSTIFY')
 
@@ -782,6 +895,10 @@ class IM_PT_telhado(Panel):
     bl_region_type = 'UI'
     bl_category = "Ian Modding"
 
+    @classmethod
+    def poll(cls, context):
+        return licenciado(context)
+
     def draw_header(self, context):
         self.layout.label(text="", icon='HOME')
 
@@ -836,6 +953,10 @@ class IM_PT_pilares(Panel):
     bl_space_type = 'VIEW_3D'
     bl_region_type = 'UI'
     bl_category = "Ian Modding"
+
+    @classmethod
+    def poll(cls, context):
+        return licenciado(context)
 
     def draw_header(self, context):
         self.layout.label(text="", icon='MESH_CYLINDER')
@@ -909,6 +1030,10 @@ class IM_PT_corrigir(Panel):
     bl_region_type = 'UI'
     bl_category = "Ian Modding"
 
+    @classmethod
+    def poll(cls, context):
+        return licenciado(context)
+
     def draw_header(self, context):
         self.layout.label(text="", icon='MODIFIER')
 
@@ -924,6 +1049,9 @@ class IM_PT_corrigir(Panel):
 # ---------------------------------------------------------------------------
 
 classes = (
+    IM_Preferencias,
+    IM_OT_ativar_licenca,
+    IM_PT_licenca,
     IM_TesouraProps,
     IM_TercaProps,
     IM_TelhadoProps,
