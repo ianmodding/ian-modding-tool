@@ -50,13 +50,13 @@ function pilar(m) {
 
 // ---------- Desenhos técnicos ----------
 
-const VERDE = '#b2ff00';
+const VERDE = '#b8f900';
 const reta = (x1, y1, x2, y2, cor = VERDE, w = 3) =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${cor}" stroke-width="${w}" stroke-linecap="round"/>`;
 const texto = (x, y, s, a = 'middle') => `<text x="${x}" y="${y}" text-anchor="${a}">${s}</text>`;
 function cota(x1, y1, x2, y2) {
   const n = Math.hypot(x2 - x1, y2 - y1) || 1, u = (y2 - y1) / n * 5, v = (x2 - x1) / n * 5;
-  const l = (...p) => reta(...p, '#f3f6ea', 1.5);
+  const l = (...p) => reta(...p, '#eef1e8', 1.5);
   return l(x1, y1, x2, y2) + l(x1 - u, y1 + v, x1 + u, y1 - v) + l(x2 - u, y2 + v, x2 + u, y2 - v);
 }
 
@@ -96,7 +96,7 @@ const desenhos = {
   'd-telhado'(W) {
     const cx = W / 2, y0 = 62, inc = 0.36, L = W / 2 - 4, q = Math.min(L * 0.42, 100);
     const agua = (s) => `<g transform="translate(${cx} ${y0 + 16}) scale(${s} 1) rotate(${Math.atan(inc) * 180 / Math.PI})">`
-      + `<rect x="3" y="0" width="${L - 2}" height="7" fill="#f3f6ea"/>`
+      + `<rect x="3" y="0" width="${L - 2}" height="7" fill="#eef1e8"/>`
       + [0.22, 0.72].map((t) => `<path d="M${L * t + 26} 9h-26v46h26v-6h-20v-34h20z" fill="#7f8870"/>`).join('') + '</g>';
     return agua(1) + agua(-1)
       + `<path d="M${cx - q} ${y0 + 4 + q * inc}L${cx} ${y0 + 4}L${cx + q} ${y0 + 4 + q * inc}" fill="none" stroke="${VERDE}" stroke-width="9"/>`
@@ -111,177 +111,53 @@ function desenhar() {
   }
 }
 
-// ---------- Galpão 3D ----------
-
-async function cena3d() {
-  const T = await import('./three.module.min.js');
-  const canvas = $('galpao');
-  const r = new T.WebGLRenderer({ canvas, antialias: true, alpha: true });
-  r.setPixelRatio(Math.min(devicePixelRatio, 2));
-  r.shadowMap.enabled = true;
-  r.shadowMap.type = T.PCFSoftShadowMap;
-
-  const cena = new T.Scene();
-  cena.fog = new T.Fog(VERDE, 10, 100);
-  const cam = new T.PerspectiveCamera(32, 1, 0.5, 600);
-  cam.up.set(0, 0, 1);
-  const ceu = new T.HemisphereLight('#ffffff', '#86b818', 2.2);
-  ceu.position.set(0, 0, 1);
-  const sol = new T.DirectionalLight('#ffffff', 2.2);
-  sol.castShadow = true;
-  sol.shadow.mapSize.set(2048, 2048);
-  sol.shadow.normalBias = 0.05;
-  const chao = new T.Mesh(new T.PlaneGeometry(400, 400), new T.ShadowMaterial({ opacity: 0.22, fog: false }));
-  chao.receiveShadow = true;
-  cena.add(ceu, sol, sol.target, chao);
-
-  const caixa = new T.BoxGeometry(1, 1, 1);
-  const lote = (cor, n) => {
-    const o = new T.InstancedMesh(caixa, new T.MeshLambertMaterial({ color: cor }), n);
-    o.castShadow = true;
-    o.frustumCulled = false;
-    cena.add(o);
-    return o;
-  };
-  const aco = lote('#1a1d14', 2000), telha = lote('#f3f6ea', 4);
-  const mat = new T.Matrix4(), V = (x, y, z) => new T.Vector3(x, y, z), EY = V(0, 1, 0);
-
-  // caixa centrada em c, com o comprimento na direção d (plano XZ) e a largura em Y
-  function por(o, c, d, comp, larg, alt) {
-    const n = V(-d.z, 0, d.x);
-    mat.makeBasis(d.clone().multiplyScalar(comp), EY.clone().multiplyScalar(larg), n.multiplyScalar(alt)).setPosition(c);
-    o.setMatrixAt(o.count++, mat);
-  }
-  function barra(a, b, dx, y, dz, e) {
-    const A = V(a[0] + dx, y, a[1] + dz), B = V(b[0] + dx, y, b[1] + dz), d = B.clone().sub(A), n = d.length();
-    por(aco, A.add(B).multiplyScalar(0.5), d.divideScalar(n), n, e, e);
-  }
-
-  let cantos = [];
-  function montar() {
-    aco.count = telha.count = 0;
-    const fundo = (M.quantidade - 1) * M.distancia, l = M.largura / 2;
-    const z0 = M.pilares ? M.altura + M.espessura / 2 : M.espessura / 2;
-    const t = tesoura(M), p = pilar(M), px = l - M.pilar_largura / 2;
-    for (let i = 0; i < M.quantidade; i++) {
-      const y = i * M.distancia - fundo / 2;
-      for (const [a, b] of t) barra(a, b, 0, y, z0, M.espessura);
-      if (M.pilares) for (const [a, b] of p) { barra(a, b, -px, y, 0, M.pilar_espessura); barra(a, b, px, y, 0, M.pilar_espessura); }
-    }
-    const ponta = z0 + M.altura_ponta + M.espessura / 2, meio = z0 + M.subida + M.altura_meio + M.espessura / 2;
-    for (const s of [-1, 1]) {
-      const ini = V(s * l, 0, ponta), d = V(0, 0, meio).sub(ini), comp = d.length();
-      d.divideScalar(comp);
-      const n = V(-d.z, 0, d.x);
-      if (n.z < 0) n.negate();
-      const em = (dist, alt) => ini.clone().addScaledVector(d, dist).addScaledVector(n, alt);
-      if (M.tercas) for (let i = 0; i < M.por_lado; i++) {
-        por(aco, em(0.1 + i / (M.por_lado - 1) * (comp - 0.3), 0.06), d, 0.06, fundo + 0.2, 0.12);
-      }
-      if (M.telhado) por(telha, em(comp / 2 - 0.05, 0.15), d, comp + 0.3, fundo + 0.6, 0.04);
-    }
-    aco.instanceMatrix.needsUpdate = telha.instanceMatrix.needsUpdate = true;
-
-    cantos = [];
-    for (const y of [-fundo / 2 - 0.3, fundo / 2 + 0.3]) cantos.push(V(-l, y, 0), V(l, y, 0), V(-l, y, ponta), V(l, y, ponta), V(0, y, meio + 0.2));
-    const R = Math.hypot(l, fundo / 2, meio) + 4;
-    sol.position.set(-R * 0.15, -R * 0.3, R * 1.5);
-    Object.assign(sol.shadow.camera, { left: -R, right: R, top: R, bottom: -R, near: 0.1, far: R * 4 });
-    sol.shadow.camera.updateProjectionMatrix();
-    pedir();
-  }
-
-  // enquadra o galpão inteiro em qualquer ângulo e tamanho de tela
-  let giro = 0.62, altura = 0.1;
-  function enquadrar() {
-    const f = V(-Math.sin(giro) * Math.cos(altura), Math.cos(giro) * Math.cos(altura), -Math.sin(altura));
-    const lado = V(Math.cos(giro), Math.sin(giro), 0), cima = lado.clone().cross(f);
-    const tv = Math.tan(cam.fov * Math.PI / 360) * 0.94, th = tv * cam.aspect;
-    const alvo = V(0, 0, 0);
-    let d = 0;
-    for (let k = 0; k < 8; k++) {
-      d = 0;
-      const xs = [], ys = [];
-      for (const c of cantos) {
-        const v = c.clone().sub(alvo), z = v.dot(f);
-        d = Math.max(d, Math.abs(v.dot(lado)) / th - z, Math.abs(v.dot(cima)) / tv - z);
-      }
-      if (k === 7) break;
-      for (const c of cantos) {
-        const v = c.clone().sub(alvo), z = v.dot(f) + d;
-        xs.push(v.dot(lado) / z);
-        ys.push(v.dot(cima) / z);
-      }
-      alvo.addScaledVector(lado, (Math.min(...xs) + Math.max(...xs)) / 2 * d);
-      alvo.addScaledVector(cima, (Math.min(...ys) + Math.max(...ys)) / 2 * d);
-    }
-    cam.position.copy(alvo).addScaledVector(f, -d);
-    cam.lookAt(alvo);
-    const prof = cantos.map((c) => c.clone().sub(cam.position).dot(f));
-    const perto = Math.min(...prof), longe = Math.max(...prof);
-    cena.fog.near = perto;
-    cena.fog.far = longe + (longe - perto) * 0.7 + 5;
-  }
-
-  let pedido = 0;
-  function pedir() {
-    pedido ||= requestAnimationFrame(() => { pedido = 0; enquadrar(); r.render(cena, cam); });
-  }
-  const girar = (dx, dy) => {
-    giro -= dx;
-    altura = Math.min(1.35, Math.max(0.03, altura + dy));
-    pedir();
-  };
-
-  new ResizeObserver(() => {
-    const W = canvas.parentElement.clientWidth, H = canvas.parentElement.clientHeight - 30;
-    if (W < 1 || H < 1) return;
-    r.setSize(W, H, false);
-    canvas.style.height = H + 'px';
-    cam.aspect = W / H;
-    cam.updateProjectionMatrix();
-    enquadrar();
-    r.render(cena, cam);
-  }).observe(canvas.parentElement);
-
-  canvas.addEventListener('pointerdown', (e) => canvas.setPointerCapture(e.pointerId));
-  canvas.addEventListener('pointermove', (e) => {
-    if (canvas.hasPointerCapture(e.pointerId)) girar(e.movementX * 0.007, e.pointerType === 'touch' ? 0 : e.movementY * 0.005);
-  });
-  canvas.addEventListener('keydown', (e) => {
-    const t = { ArrowLeft: [-0.1, 0], ArrowRight: [0.1, 0], ArrowUp: [0, -0.06], ArrowDown: [0, 0.06] }[e.key];
-    if (t) { e.preventDefault(); girar(...t); }
-  });
-  montar();
-  return montar;
-}
-
 // ---------- Ligação com o painel ----------
 
-let montar = () => {};
+let cena;
+const montar = () => cena?.montar(M, tesoura(M), pilar(M));
+
+// os mesmos números que o Blender mostra em Statistics
+function dados() {
+  const bt = tesoura(M).length * M.quantidade;
+  const np = M.pilares ? M.quantidade * 2 : 0;
+  const nt = M.tercas ? M.por_lado * 2 : 0;
+  const tri = (bt + np * pilar(M).length) * 12 + nt * 28 + (M.telhado ? 44 : 0);
+  const linhas = [['Tesouras', M.quantidade], ['Pilares', np], ['Terças', nt], ['Triângulos', tri]];
+  const area = M.largura * (M.quantidade - 1) * M.distancia;
+  linhas.push(['Área', area, ' m²']);
+  $('dados').innerHTML = linhas.map(([n, v, u = '']) => `<div><dt>${n}</dt><dd>${num(v)}${u}</dd></div>`).join('');
+}
+
 function atualizar() {
   ler();
-  const area = M.largura * (M.quantidade - 1) * M.distancia;
-  const barras = (8 * M.divisoes + 1) * M.quantidade;
-  $('leitura').textContent = `${num(area)} m² de galpão, ${num(barras)} barras nas tesouras`;
+  dados();
   desenhar();
   montar();
 }
 painel.addEventListener('input', atualizar);
 painel.addEventListener('reset', () => setTimeout(atualizar));
-painel.addEventListener('submit', (e) => e.preventDefault());
+painel.addEventListener('submit', (e) => {
+  e.preventDefault();
+  cena?.animar();
+});
 atualizar();
 
 const ro = new ResizeObserver(desenhar);
 for (const id in desenhos) ro.observe($(id));
 
-cena3d().then((f) => { montar = f; f(); }).catch((erro) => {
+import('./cena.js').then(({ criarCena }) => {
+  cena = criarCena($('galpao'));
+  montar();
+  cena.animar();
+}).catch((erro) => {
   // sem WebGL: mostra uma imagem parada do galpão
   console.error(erro);
+  cena = null;
   const img = new Image();
   img.src = '/assets/galpao.png';
   img.alt = 'Galpão metálico com tesouras, terças, telhado e pilares';
   $('galpao').replaceWith(img);
+  document.querySelector('.dica').remove();
 });
 
 $('copiar').addEventListener('click', async () => {
