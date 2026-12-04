@@ -10,7 +10,7 @@ Add-on gratuito que cria tesouras, terças, telhado e pilares por um painel na b
 
 ![Blender 3.0 ou mais novo](https://img.shields.io/badge/Blender-3.0%2B-B8F900?style=flat-square&logo=blender&logoColor=white&labelColor=171A14)
 ![Gratuito](https://img.shields.io/badge/pre%C3%A7o-gr%C3%A1tis-B8F900?style=flat-square&labelColor=171A14)
-[![Licença: uso não comercial](https://img.shields.io/badge/licen%C3%A7a-uso%20n%C3%A3o%20comercial-B8F900?style=flat-square&labelColor=171A14)](LICENSE)
+[![Licença: GPL 3.0 ou posterior](https://img.shields.io/badge/licen%C3%A7a-GPL%203.0%2B-B8F900?style=flat-square&labelColor=171A14)](LICENSE)
 
 ### [Baixar o add-on](https://github.com/ianmodding/ian-modding-tool/releases) · [Testar no site](https://scriptingblender.vercel.app/) · [Apoiar](https://scriptingblender.vercel.app/#apoiar)
 
@@ -78,17 +78,9 @@ O add-on é gratuito. Se ele te poupou tempo, você pode apoiar por [Pix](https:
 
 ## Licença
 
-O add-on é gratuito para **uso não comercial**.
+O add-on usa a [GNU GPL 3.0 ou posterior](LICENSE). Você pode usar, inclusive em trabalho pago, modificar e compartilhar. Quem distribuir o add-on, modificado ou não, precisa manter a mesma licença, o código aberto e os créditos.
 
-| Pode | Não pode |
-| --- | --- |
-| Usar em projetos pessoais, estudos e hobby | Vender o add-on ou incluir em produto pago |
-| Modificar para uso não comercial | Usar em trabalho pago ou para criar modelos à venda |
-| Compartilhar de graça, junto com a licença e os créditos | Remover o aviso de autoria |
-
-Quer usar comercialmente? Peça autorização pelo [Discord](https://discord.com/invite/6YZZzh5cJq).
-
-Esta tabela é só um resumo. O que vale é o texto da [PolyForm Noncommercial 1.0.0](LICENSE). O Three.js, usado no site, segue a licença MIT dele.
+Os modelos que você cria com ele são seus. O Three.js, usado no site, segue a licença MIT dele.
 
 ---
 

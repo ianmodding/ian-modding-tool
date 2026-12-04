@@ -1,0 +1,20 @@
+schema_version = "1.0.0"
+
+id = "ian_modding_tool"
+version = "1.7.0"
+name = "Ian Modding Tool"
+tagline = "Create metal sheds with trusses, purlins, roof and columns"
+maintainer = "Ian Modding"
+type = "add-on"
+
+website = "https://scriptingblender.vercel.app/"
+tags = ["Add Mesh", "Modeling"]
+
+blender_version_min = "4.2.0"
+
+license = ["SPDX:GPL-3.0-or-later"]
+copyright = ["2026 Ian Sousa"]
+
+[build]
+# O aviso de versão nova fica fora da extensão: lá o Blender já avisa.
+paths_exclude_pattern = ["__pycache__/", "/atualizacao.py"]

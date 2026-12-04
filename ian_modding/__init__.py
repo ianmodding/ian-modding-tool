@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Ian Sousa
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 bl_info = {
     "name": "Ian Modding Tool",
     "author": "Ian Modding",
@@ -10,14 +13,9 @@ bl_info = {
     "category": "Add Mesh",
 }
 
+# cópia da versão: o Blender apaga o bl_info quando o add-on é uma extensão
+VERSAO = bl_info["version"]
 SITE_URL = "https://scriptingblender.vercel.app/"
-RELEASES_URL = "https://github.com/ianmodding/ian-modding-tool/releases"
-API_URL = "https://api.github.com/repos/ianmodding/ian-modding-tool/releases/latest"
-
-import json
-import re
-import threading
-import urllib.request
 
 import bpy
 import bmesh
@@ -25,6 +23,11 @@ from bpy.props import (BoolProperty, FloatProperty, IntProperty,
                        PointerProperty)
 from bpy.types import Operator, Panel, PropertyGroup
 from mathutils import Vector
+
+try:
+    from . import atualizacao
+except ImportError:     # não vai na extensão, onde o Blender já avisa
+    atualizacao = None
 
 
 # ---------------------------------------------------------------------------
@@ -633,77 +636,8 @@ class IM_OT_corrigir_faces(Operator):
 
 
 # ---------------------------------------------------------------------------
-# Aviso de versão nova
-# ---------------------------------------------------------------------------
-
-versao_nova = None      # fica com (1, 8, 0), por exemplo, quando há atualização
-busca = None
-
-
-def ler_versao(tag):
-    """Transforma "v1.8.0" em (1, 8, 0)."""
-    numeros = [int(n) for n in re.findall(r"\d+", tag)[:3]]
-    return tuple(numeros + [0] * (3 - len(numeros)))
-
-
-def buscar_versao():
-    """Lê a última versão publicada no GitHub. Roda fora da thread do Blender."""
-    global versao_nova
-    try:
-        with urllib.request.urlopen(API_URL, timeout=10) as resposta:
-            publicada = ler_versao(json.load(resposta)["tag_name"])
-    except Exception:
-        return              # sem internet ou GitHub fora do ar: fica sem aviso
-    if publicada > bl_info["version"]:
-        versao_nova = publicada
-
-
-def verificar_atualizacao():
-    """Timer: começa a busca e redesenha o painel quando ela termina."""
-    global busca
-    if busca is None:
-        # respeita a opção "Allow Online Access" do Blender 4.2 em diante
-        if not getattr(bpy.app, "online_access", True):
-            return None
-        busca = threading.Thread(target=buscar_versao, daemon=True)
-        busca.start()
-    if busca.is_alive():
-        return 1.0
-    if versao_nova:
-        for janela in bpy.context.window_manager.windows:
-            for area in janela.screen.areas:
-                if area.type == 'VIEW_3D':
-                    area.tag_redraw()
-    return None
-
-
-# ---------------------------------------------------------------------------
 # Painel na barra lateral (tecla N)
 # ---------------------------------------------------------------------------
-
-class IM_PT_atualizacao(Panel):
-    bl_label = "Atualização disponível"
-    bl_idname = "IM_PT_atualizacao"
-    bl_space_type = 'VIEW_3D'
-    bl_region_type = 'UI'
-    bl_category = "Ian Modding"
-
-    @classmethod
-    def poll(cls, context):
-        return versao_nova is not None
-
-    def draw_header(self, context):
-        self.layout.label(text="", icon='INFO')
-
-    def draw(self, context):
-        col = self.layout.column(align=True)
-        col.label(text="Saiu a versão %d.%d.%d" % versao_nova)
-        col.label(text="Você está usando a %d.%d.%d" % bl_info["version"])
-        linha = self.layout.row()
-        linha.scale_y = 1.4
-        linha.operator("wm.url_open", text="Baixar atualização",
-                       icon='IMPORT').url = RELEASES_URL
-
 
 class IM_PT_tesouras(Panel):
     bl_label = "Tesouras"
@@ -1013,7 +947,7 @@ class IM_PT_sobre(Panel):
         self.layout.label(text="", icon='URL')
 
     def draw(self, context):
-        v = bl_info["version"]
+        v = VERSAO
         col = self.layout.column(align=True)
         col.label(text="Ian Modding Tool v%d.%d.%d" % v)
         col.operator("wm.url_open", text="Site e downloads", icon='URL').url = SITE_URL
@@ -1032,7 +966,6 @@ classes = (
     IM_OT_criar_telhado,
     IM_OT_criar_pilares,
     IM_OT_corrigir_faces,
-    IM_PT_atualizacao,
     IM_PT_tesouras,
     IM_PT_galpao,
     IM_PT_trelica,
@@ -1054,24 +987,25 @@ classes = (
 
 
 def register():
+    if atualizacao:
+        atualizacao.register()
     for c in classes:
         bpy.utils.register_class(c)
     bpy.types.Scene.im_tesouras = PointerProperty(type=IM_TesouraProps)
     bpy.types.Scene.im_tercas = PointerProperty(type=IM_TercaProps)
     bpy.types.Scene.im_telhado = PointerProperty(type=IM_TelhadoProps)
     bpy.types.Scene.im_pilares = PointerProperty(type=IM_PilarProps)
-    bpy.app.timers.register(verificar_atualizacao, first_interval=3.0)
 
 
 def unregister():
-    if bpy.app.timers.is_registered(verificar_atualizacao):
-        bpy.app.timers.unregister(verificar_atualizacao)
     del bpy.types.Scene.im_pilares
     del bpy.types.Scene.im_telhado
     del bpy.types.Scene.im_tercas
     del bpy.types.Scene.im_tesouras
     for c in reversed(classes):
         bpy.utils.unregister_class(c)
+    if atualizacao:
+        atualizacao.unregister()
 
 
 if __name__ == "__main__":
