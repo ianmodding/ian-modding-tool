@@ -160,13 +160,21 @@ import('./cena.js').then(({ criarCena }) => {
   document.querySelector('.dica').remove();
 });
 
+let tempo;
+function aviso(texto) {
+  const t = $('toast');
+  t.textContent = texto;
+  t.classList.add('on');
+  clearTimeout(tempo);
+  tempo = setTimeout(() => t.classList.remove('on'), 2200);
+}
 $('copiar').addEventListener('click', async () => {
   const pix = $('pix');
   try {
     await navigator.clipboard.writeText(pix.value);
-    $('status').textContent = 'Chave Pix copiada';
+    aviso('Chave Pix copiada');
   } catch {
     pix.select();
-    $('status').textContent = 'Chave selecionada. Copie com Ctrl+C.';
+    aviso('Chave selecionada. Copie com Ctrl+C.');
   }
 });

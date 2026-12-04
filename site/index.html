@@ -27,7 +27,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="/assets/style.css">
 <script type="module" src="/assets/main.js"></script>
 </head>
@@ -51,13 +51,17 @@
 <div class="hero">
   <div class="wrap">
     <div class="intro">
-      <h1>Galpões metálicos no Blender, <em>nas suas medidas</em></h1>
+      <div>
+        <span class="rotulo">Add-on grátis para Blender</span>
+        <h1>Galpões metálicos no Blender, <em>nas suas medidas</em></h1>
+      </div>
       <div>
         <p>Ajuste o painel, clique em Criar e a estrutura aparece pronta para texturizar e exportar.</p>
         <div class="acoes">
           <a class="btn verde" href="https://github.com/ianmodding/ian-modding-tool/releases/latest/download/Addon.Ian.Modding.Tool.zip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>Baixar grátis</a>
           <a class="btn" href="#recursos">Ver recursos</a>
         </div>
+        <div class="meta"><span>versão <b>1.6.0</b></span><span>Blender <b>3.0+</b></span><span><b>.zip</b> de instalação</span></div>
       </div>
     </div>
 
@@ -99,6 +103,7 @@
 <section id="recursos">
   <div class="wrap">
     <div class="abre">
+      <span class="rotulo">Recursos</span>
       <h2>Cada peça do galpão tem o seu bloco</h2>
       <p>Todas as medidas são campos do painel, em metros. Mexeu em um valor, é só criar de novo.</p>
     </div>
@@ -137,7 +142,7 @@
           <figcaption>Antes: barras atravessadas</figcaption>
         </figure>
         <figure>
-          <svg viewBox="0 0 240 130" aria-hidden="true"><defs><g id="barras"><path d="M10 50H230V80H10Z"/><path d="M105 5H135V125H105Z"/><path d="M42 5 72 5 198 125 168 125Z"/></g></defs><use href="#barras" fill="#b8f900" stroke="#b8f900" stroke-width="4"/><use href="#barras" fill="#131510"/></svg>
+          <svg viewBox="0 0 240 130" aria-hidden="true"><defs><g id="barras"><path d="M10 50H230V80H10Z"/><path d="M105 5H135V125H105Z"/><path d="M42 5 72 5 198 125 168 125Z"/></g></defs><use href="#barras" fill="#b8f900" stroke="#b8f900" stroke-width="4"/><use href="#barras" fill="#171a14"/></svg>
           <figcaption>Depois: uma malha só</figcaption>
         </figure>
       </article>
@@ -147,19 +152,27 @@
 
 <section id="instalar">
   <div class="wrap">
-    <div class="abre"><h2>Em quatro passos você está usando</h2></div>
+    <div class="abre"><span class="rotulo">Instalação</span><h2>Em quatro passos você está usando</h2></div>
     <ol class="passos">
       <li class="card"><h3>Baixe o ZIP</h3><p>Guarde o arquivo como veio. Não precisa descompactar.</p></li>
-      <li class="card"><h3>Abra os add-ons</h3><p>No Blender, vá em <b>Edit › Preferences › Add-ons</b>.</p></li>
-      <li class="card"><h3>Instale e ative</h3><p>Clique em <b>Install…</b> e escolha o ZIP. Do Blender 4.2 em diante, a opção é <b>Install from Disk…</b>, na seta do canto.</p></li>
-      <li class="card"><h3>Abra o painel</h3><p>Na viewport 3D, aperte <kbd>N</kbd> e clique na aba <b>Ian Modding</b>.</p></li>
+      <li class="card"><h3>Abra os add-ons</h3><p>No Blender, vá em <code>Edit › Preferences › Add-ons</code>.</p></li>
+      <li class="card"><h3>Instale e ative</h3><p>Clique em <code>Install…</code> e escolha o ZIP. Do Blender 4.2 em diante, a opção é <code>Install from Disk…</code>, na seta do canto.</p></li>
+      <li class="card"><h3>Abra o painel</h3><p>Na viewport 3D, aperte <kbd>N</kbd> e clique na aba <code>Ian&nbsp;Modding</code>.</p></li>
     </ol>
+  </div>
+</section>
+
+<section id="baixar">
+  <div class="wrap">
     <div class="baixar">
       <div>
         <h2>Baixe e use de graça</h2>
-        <p>Versão 1.6.0, para Blender 3.0 ou mais novo. <a href="https://github.com/ianmodding/ian-modding-tool/releases">Ver todas as versões</a></p>
+        <p>O Ian Modding Tool é gratuito e continua sendo. O botão baixa sempre a versão mais recente.</p>
       </div>
-      <a class="btn preto" href="https://github.com/ianmodding/ian-modding-tool/releases/latest/download/Addon.Ian.Modding.Tool.zip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>Baixar o ZIP</a>
+      <div>
+      <a class="btn preto" href="https://github.com/ianmodding/ian-modding-tool/releases/latest/download/Addon.Ian.Modding.Tool.zip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>Baixar o add-on (.zip)</a>
+      <p class="nota">Blender 3.0 ou mais novo</p>
+      </div>
     </div>
   </div>
 </section>
@@ -167,17 +180,18 @@
 <section id="apoiar">
   <div class="wrap duas">
     <div>
+      <span class="rotulo">Apoiar o projeto</span>
       <h2>Se ele te poupou tempo, ajude a manter</h2>
       <p>Doar é opcional, e o add-on é o mesmo para todo mundo. Cada ajuda paga o tempo de criar as próximas ferramentas:</p>
       <ul class="planos"><li>Silos, elevadores e secadores</li><li>Galpão com tesouras em arco</li><li>Esteiras e tubulações</li></ul>
     </div>
     <div class="card pix">
-      <label for="pix">Chave Pix de Ian Modding</label>
+      <label class="rotulo" for="pix">Pix, chave copia e cola</label>
       <div class="linha">
         <input id="pix" readonly value="ianmoddingoficial@gmail.com">
         <button class="btn verde" type="button" id="copiar">Copiar</button>
       </div>
-      <p class="status" id="status" role="status"></p>
+      <p>Favorecido: Ian Modding</p>
       <div class="outros"><a class="btn" href="https://buymeacoffee.com/ianmodding">Buy Me a Coffee</a><a class="btn" href="https://ianmodding.vercel.app/apoiar">Outras formas</a></div>
     </div>
   </div>
@@ -185,7 +199,7 @@
 
 <section id="duvidas">
   <div class="wrap duas">
-    <h2>Perguntas rápidas</h2>
+    <div><span class="rotulo">Dúvidas</span><h2>Perguntas rápidas</h2></div>
     <div class="faq">
       <details open><summary>Como coloco pilares nos dois lados?</summary><p>Cada clique cria uma fileira a partir do cursor 3D. Posicione o cursor em um lado do galpão e crie os pilares. Depois leve o cursor para o outro lado e crie de novo.</p></details>
       <details><summary>O botão de terças ou de telhado deu erro. Por quê?</summary><p>Os dois usam as tesouras como base. Selecione todas as tesouras antes de clicar em Criar.</p></details>
@@ -203,14 +217,43 @@
       <div>
         <a class="marca" href="#topo"><i class="logo"></i>Ian Modding</a>
         <p>Ferramentas gratuitas para quem modela galpões e estruturas de fazenda no Blender.</p>
+        <div class="selos"><span class="cheio">Grátis</span><span>Blender 3.0+</span><span>v1.6.0</span></div>
       </div>
-      <nav aria-label="Site"><h3>Site</h3><ul><li><a href="#recursos">Recursos</a></li><li><a href="#instalar">Como instalar</a></li><li><a href="#duvidas">Dúvidas</a></li></ul></nav>
-      <nav aria-label="Projeto"><h3>Projeto</h3><ul><li><a href="https://github.com/ianmodding/ian-modding-tool">GitHub</a></li><li><a href="https://github.com/ianmodding/ian-modding-tool/issues">Reportar problema</a></li><li><a href="https://github.com/ianmodding/ian-modding-tool/blob/main/LICENSE">Licença MIT</a></li></ul></nav>
-      <nav aria-label="Comunidade"><h3>Comunidade</h3><ul><li><a href="https://www.youtube.com/@ianmodding">YouTube</a></li><li><a href="https://discord.com/invite/6YZZzh5cJq">Discord</a></li><li><a href="https://ianmodding.vercel.app/">Portfólio</a></li></ul></nav>
+      <nav aria-label="Site">
+        <h3 class="rotulo">Site</h3>
+        <ul>
+          <li><a href="#recursos">Recursos</a></li>
+          <li><a href="#instalar">Como instalar</a></li>
+          <li><a href="#baixar">Download</a></li>
+          <li><a href="#duvidas">Dúvidas</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Projeto">
+        <h3 class="rotulo">Projeto</h3>
+        <ul>
+          <li><a href="https://github.com/ianmodding/ian-modding-tool" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>GitHub</a></li>
+          <li><a href="https://github.com/ianmodding/ian-modding-tool/releases" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 21h16"/></svg>Versões</a></li>
+          <li><a href="https://github.com/ianmodding/ian-modding-tool/issues" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>Reportar problema</a></li>
+          <li><a href="https://github.com/ianmodding/ian-modding-tool/blob/main/LICENSE" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7"/></svg>Licença MIT</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Comunidade">
+        <h3 class="rotulo">Comunidade</h3>
+        <ul>
+          <li><a href="#apoiar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg>Apoiar o projeto</a></li>
+          <li><a href="https://www.youtube.com/@ianmodding" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="4"/><path d="m10 9.5 4 2.5-4 2.5z"/></svg>YouTube</a></li>
+          <li><a href="https://discord.com/invite/6YZZzh5cJq" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H11l-4 3v-3H4z"/></svg>Discord</a></li>
+          <li><a href="https://ianmodding.vercel.app/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>Portfólio</a></li>
+        </ul>
+      </nav>
     </div>
     <svg class="nome" viewBox="0 0 1000 130" aria-hidden="true"><defs><linearGradient id="some" x1="0" y1="0" x2="0" y2="130" gradientUnits="userSpaceOnUse"><stop stop-color="#b8f900" stop-opacity=".75"/><stop offset="1" stop-color="#b8f900" stop-opacity=".05"/></linearGradient></defs><text x="4" y="118" textLength="992" lengthAdjust="spacing">IAN MODDING</text></svg>
-    <p class="fim">Projeto independente, sem ligação com a Blender Foundation. Blender é marca registrada dos seus donos.</p>
+    <div class="fim">
+      <p>© 2026 Ian Modding. Projeto independente, sem ligação com a Blender Foundation. Blender é marca registrada dos seus donos.</p>
+      <a class="subir" href="#topo">Voltar ao topo<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m0 0-6 6m6-6 6 6"/></svg></a>
+    </div>
   </div>
 </footer>
+<div class="toast" id="toast" role="status"></div>
 </body>
 </html>
