@@ -1,134 +1,87 @@
+<div align="center">
+
+<img src="assets/logo.png" width="130" alt="Logo Ian Modding">
+
 # Ian Modding Tool
 
-<p align="center">
-  <img src="assets/logo.png" width="160" alt="Ian Modding Logo">
-</p>
+**Galpões metálicos no Blender, nas suas medidas.**
 
-<h3 align="center">Ferramentas para criação de estruturas 3D no Blender.</h3>
+Add-on gratuito que cria tesouras, terças, telhado e pilares por um painel na barra lateral.
 
-<p align="center">
-  Um add-on gratuito desenvolvido para facilitar e agilizar a criação de galpões e estruturas metálicas diretamente no Blender.
-</p>
+![Blender 3.0 ou mais novo](https://img.shields.io/badge/Blender-3.0%2B-B8F900?style=flat-square&logo=blender&logoColor=white&labelColor=171A14)
+![Gratuito](https://img.shields.io/badge/pre%C3%A7o-gr%C3%A1tis-B8F900?style=flat-square&labelColor=171A14)
+[![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-B8F900?style=flat-square&labelColor=171A14)](LICENSE)
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Blender-3.0%2B-orange?style=flat-square&logo=blender&logoColor=white">
-  <img src="https://img.shields.io/badge/Status-Disponível-B8F900?style=flat-square">
-  <img src="https://img.shields.io/badge/Preço-Gratuito-B8F900?style=flat-square">
-</p>
+### [Baixar o add-on](https://github.com/ianmodding/ian-modding-tool/releases/latest/download/Addon.Ian.Modding.Tool.zip) · [Testar no site](https://scriptingblender.vercel.app/) · [Apoiar](https://scriptingblender.vercel.app/#apoiar)
 
----
+<img src="assets/demo.gif" width="100%" alt="Galpão sendo montado: pilares, tesouras, terças e telhado">
 
-## 🎬 Demonstração
+</div>
 
-<p align="center">
-  <img src="assets/demo.gif" width="100%" alt="Demonstração do Ian Modding Tool">
-</p>
+## O que ele cria
 
-> Veja o Ian Modding Tool em funcionamento e descubra como criar estruturas de forma mais rápida e prática.
+| Bloco | O que faz | O que você ajusta |
+| --- | --- | --- |
+| **Tesouras** | Treliças do telhado, em fileira | Largura, subida, alturas, divisões, espessura, quantidade e distância |
+| **Terças** | Barras em perfil U sobre as tesouras | Quantidade por lado, perfil, chapa, beiral e recuos |
+| **Telhado** | Telha lisa e cumeeira em duas águas, com UV | Beirais, espessura, cumeeira e tamanho da textura |
+| **Pilares** | Treliças retas, em fileira | Altura, largura, quadros, espessura, quantidade e distância |
+| **Corrigir faces** | Une as barras em uma malha só e remove as faces atravessadas | Nada, é só clicar |
 
----
+## Instalação
 
-## ✨ Funcionalidades
+1. [Baixe o ZIP](https://github.com/ianmodding/ian-modding-tool/releases/latest/download/Addon.Ian.Modding.Tool.zip) e não descompacte.
+2. No Blender, abra **Edit › Preferences › Add-ons**.
+3. Instale o arquivo:
+   - **Blender 4.2 ou mais novo:** abra a seta no canto superior direito e clique em **Install from Disk…**
+   - **Blender 3.0 a 4.1:** clique em **Install…**
+4. Ative o **Ian Modding Tool** na lista.
+5. Na viewport 3D, aperte <kbd>N</kbd> e abra a aba **Ian Modding**.
 
-<table>
-  <tr>
-    <td width="50%">
-      <h3>🔩 Tesouras</h3>
-      Criação de treliças em Λ alternado, com ajustes de largura, subida, alturas, divisões, espessura e quantidade.
-    </td>
-    <td width="50%">
-      <h3>🏗️ Terças</h3>
-      Criação de barras sobre as tesouras, com configurações de chapa e beiral.
-    </td>
-  </tr>
-  <tr>
-    <td width="50%">
-      <h3>🏠 Telhado</h3>
-      Telhas lisas, cumeeira, UV e Solidify para telhados de duas águas.
-    </td>
-    <td width="50%">
-      <h3>📐 Pilares</h3>
-      Criação de pilares em treliça reta, com quantidade e distância ajustáveis.
-    </td>
-  </tr>
-</table>
+## Seu primeiro galpão
 
-### Corrigir faces
+Este passo a passo monta o galpão da animação: 23 m de largura, 20 m de comprimento e pilares de 6 m. Deixe as outras medidas como vêm no painel.
 
-Ferramenta para unir as peças e remover faces atravessadas, ajudando na preparação da geometria.
+As peças nascem no cursor 3D. Para mudar a posição dele, use os campos **3D Cursor** na aba **View** da barra lateral.
 
----
+1. **Tesouras:** coloque o cursor em `X 0, Y 0, Z 6.08`. Em **Quantidade**, use `5` e clique em **Criar tesouras**.
+2. **Terças e telhado:** com as tesouras ainda selecionadas, clique em **Criar terças** e depois em **Criar telhado**.
+3. **Primeira fileira de pilares:** coloque o cursor em `X -11.2, Y 0, Z 0`. Em **Quantidade**, use `5` e clique em **Criar pilares**.
+4. **Segunda fileira:** mude o cursor para `X 11.2` e clique em **Criar pilares** de novo.
 
-## 🖼️ Exemplos de utilização
+### Antes de exportar
 
-<p align="center">
-  <img src="assets/exemplo-01.png" width="48%" alt="Exemplo de estrutura 3D 1">
-  <img src="assets/exemplo-02.png" width="48%" alt="Exemplo de estrutura 3D 2">
-</p>
+- Salve o arquivo, selecione as tesouras e os pilares e clique em **Corrigir faces**. Deixe para o fim, depois das terças e do telhado.
+- O telhado ganha espessura pelo modificador Solidify. Aplique o modificador para levar a espessura na exportação.
+- Para o telhado cobrir as terças por igual, use o mesmo valor de beiral nos dois blocos.
 
-<p align="center">
-  <img src="assets/exemplo-03.png" width="48%" alt="Exemplo de estrutura 3D 3">
-  <img src="assets/exemplo-04.png" width="48%" alt="Exemplo de estrutura 3D 4">
-</p>
+## Exemplos
 
----
+Estruturas criadas com o add-on e renderizadas no Blender. As cores foram aplicadas depois.
 
-## 📦 Instalação
+| | |
+| --- | --- |
+| <img src="assets/exemplo-01.jpg" alt="Galpão completo com telhado"> | <img src="assets/exemplo-02.jpg" alt="Estrutura do galpão sem o telhado"> |
+| <img src="assets/exemplo-03.jpg" alt="Tesouras vistas de dentro do galpão"> | <img src="assets/exemplo-04.jpg" alt="Encontro das tesouras com os pilares"> |
 
-1. Acesse a aba **Releases** deste repositório.
-2. Baixe o arquivo `ian_modding.zip`.
-3. Abra o Blender.
-4. Acesse `Edit > Preferences > Add-ons > Install...`.
-5. Selecione o arquivo ZIP, sem descompactar.
-6. Ative o add-on **Ian Modding Tool**.
+## Nos planos
 
-Após instalar:
+- Silos, elevadores e secadores
+- Galpão com tesouras em arco
+- Esteiras e tubulações
 
-1. Abra a viewport 3D.
-2. Pressione `N`.
-3. Acesse a aba **Ian Modding**.
+## Ajuda e apoio
 
-**Requisitos:** Blender 3.0 ou superior.
+Encontrou um problema? [Abra um aviso](https://github.com/ianmodding/ian-modding-tool/issues) com a mensagem de erro e a sua versão do Blender.
+
+O add-on é gratuito. Se ele te poupou tempo, você pode apoiar por [Pix](https://scriptingblender.vercel.app/#apoiar) ou [Buy Me a Coffee](https://buymeacoffee.com/ianmodding).
 
 ---
 
-## 🛠️ Como utilizar
+<div align="center">
 
-1. Abra a aba Ian Modding na viewport.
-2. Configure as medidas desejadas.
-3. Clique em **Criar** nos blocos de tesouras e pilares.
-4. Selecione as tesouras antes de gerar as terças e o telhado.
-5. Utilize **Corrigir faces** ao finalizar.
+Feito por **Ian Modding**
 
-### Dicas
+[Portfólio](https://ianmodding.vercel.app/) · [YouTube](https://www.youtube.com/@ianmodding) · [Discord](https://discord.com/invite/6YZZzh5cJq) · [Licença MIT](LICENSE)
 
-- Utilize o mesmo valor de beiral nas terças e no telhado.
-- Salve seu projeto antes de utilizar Corrigir faces.
-- Aplique o modificador Solidify das telhas antes de exportar, quando necessário.
-
----
-
-## 💚 Apoie o desenvolvimento
-
-O Ian Modding Tool é gratuito e desenvolvido com o objetivo de facilitar o trabalho de criação 3D.
-
-Se a ferramenta te ajudou, considere apoiar o projeto. Seu apoio incentiva o desenvolvimento de novas funcionalidades e ferramentas.
-
----
-
-## 👨‍💻 Desenvolvedor
-
-<p align="center">
-  <strong>IAN MODDING</strong><br>
-  3D CREATION / FS25 / WEB DEVELOPMENT
-</p>
-
-<p align="center">
-  <a href="https://ianmodding.vercel.app/">Portfolio</a>
-</p>
-
----
-
-## 📄 Licença
-
-Consulte o arquivo `LICENSE` disponível neste repositório para conhecer os termos de utilização e distribuição.</p>
+</div>
