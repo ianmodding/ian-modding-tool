@@ -203,5 +203,5 @@ def montar(context, med):
     pecas.faixa("Parede", R, 0.2, R, H, R, 72)
     pecas.faixa("Telhado", RT, H, RC, zt, R, 72)
 
-    objetos = pecas.criar("Silos", "Silo_", med.tam_textura)
+    objetos = pecas.criar("Silos", "Silo_", med.tam_textura, (0, 0, zt + 0.1))
     return repetir(objetos, med.quantidade, (2 * R + med.espaco, 0, 0))

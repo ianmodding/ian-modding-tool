@@ -218,4 +218,6 @@ def montar(context, med):
         for i in (1, 3, 5, 7, 9):
             barra("Escada", aro(i, med.inicio_gaiola), aro(i, fim), 0.02)
 
-    return pecas.criar("Elevador", "Elevador_", med.tam_textura)
+    # os canos saem por baixo do bojo de trás
+    return pecas.criar("Elevador", "Elevador_", med.tam_textura,
+                       saidas=[(hx + 0.17, yc, H) for yc in lados_y])

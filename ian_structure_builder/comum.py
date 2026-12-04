@@ -149,8 +149,10 @@ class Pecas(dict):
 
     # ---------- OBJETOS ----------
 
-    def criar(self, nome_colecao, prefixo, tam_textura):
-        """Cria um objeto por peça numa coleção nova, sem materiais."""
+    def criar(self, nome_colecao, prefixo, tam_textura, chegada=None, saidas=()):
+        """Cria um objeto por peça numa coleção nova, sem materiais.
+
+        chegada e saidas são os pontos onde a ferramenta Canos liga."""
         colecao = bpy.data.collections.new(nome_colecao)
         bpy.context.scene.collection.children.link(colecao)
         objetos = []
@@ -167,6 +169,10 @@ class Pecas(dict):
             malha.update()
             obj = bpy.data.objects.new(prefixo + nome, malha)
             colecao.objects.link(obj)
+            if chegada:
+                obj["cano_chegada"] = [float(v) for v in chegada]
+            if saidas:
+                obj["cano_saidas"] = [float(v) for p in saidas for v in p]
             objetos.append(obj)
         return objetos
 

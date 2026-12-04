@@ -278,4 +278,4 @@ def montar(context, med):
         solido("Chamine", circulo_z(cx, 0, med.altura_chamine + 0.2, 0.36),
                           circulo_z(cx, 0, med.altura_chamine + 0.42, 0.04))
 
-    return pecas.criar("Secador", "Secador_", med.tam_textura)
+    return pecas.criar("Secador", "Secador_", med.tam_textura, (0, 0, 16.3))

@@ -195,5 +195,5 @@ def montar(context, med):
     pecas.faixa("Funil", 0.18, ZF, R - 0.02, ZB, R)
     pecas.faixa("Telhado", RT, ZT, RC, ZA, R)
 
-    objetos = pecas.criar("Silo_Pulmao", "Pulmao_", med.tam_textura)
+    objetos = pecas.criar("Silo_Pulmao", "Pulmao_", med.tam_textura, (0, 0, ZA))
     return repetir(objetos, med.quantidade, (0, 2 * R + med.espaco, 0))

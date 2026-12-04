@@ -4,7 +4,7 @@
 bl_info = {
     "name": "Ian Modding – Structure Builder",
     "author": "Ian Modding",
-    "version": (1, 3, 0),
+    "version": (1, 4, 0),
     "blender": (3, 0, 0),
     "location": "Visualização 3D > Barra lateral (N) > Ian Modding – Structure Builder",
     "description": "Cria armazém, silos, elevador, secador, peneiras e canos com medidas ajustáveis",
