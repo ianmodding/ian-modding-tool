@@ -1,0 +1,16 @@
+schema_version = "1.0.0"
+
+id = "ian_structure_builder"
+version = "1.0.0"
+name = "Ian Modding – Structure Builder"
+tagline = "Create grain silos, bucket elevators, dryers and pipes"
+maintainer = "Ian Modding"
+type = "add-on"
+
+website = "https://scriptingblender.vercel.app/structure-builder/"
+tags = ["Add Mesh", "Modeling"]
+
+blender_version_min = "4.2.0"
+
+license = ["SPDX:GPL-3.0-or-later"]
+copyright = ["2026 Ian Sousa"]
