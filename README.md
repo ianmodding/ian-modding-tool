@@ -12,7 +12,7 @@ Add-on gratuito que cria tesouras, terças, telhado e pilares por um painel na b
 ![Gratuito](https://img.shields.io/badge/pre%C3%A7o-gr%C3%A1tis-B8F900?style=flat-square&labelColor=171A14)
 [![Licença: uso não comercial](https://img.shields.io/badge/licen%C3%A7a-uso%20n%C3%A3o%20comercial-B8F900?style=flat-square&labelColor=171A14)](LICENSE)
 
-### [Baixar o add-on](https://github.com/ianmodding/ian-modding-tool/releases/latest/download/Addon.Ian.Modding.Tool.zip) · [Testar no site](https://scriptingblender.vercel.app/) · [Apoiar](https://scriptingblender.vercel.app/#apoiar)
+### [Baixar o add-on](https://github.com/ianmodding/ian-modding-tool/releases) · [Testar no site](https://scriptingblender.vercel.app/) · [Apoiar](https://scriptingblender.vercel.app/#apoiar)
 
 <img src="assets/demo.gif" width="100%" alt="Galpão sendo montado: pilares, tesouras, terças e telhado">
 
@@ -30,7 +30,7 @@ Add-on gratuito que cria tesouras, terças, telhado e pilares por um painel na b
 
 ## Instalação
 
-1. [Baixe o ZIP](https://github.com/ianmodding/ian-modding-tool/releases/latest/download/Addon.Ian.Modding.Tool.zip) e não descompacte.
+1. Na página de [Releases](https://github.com/ianmodding/ian-modding-tool/releases), baixe o `Addon.Ian.Modding.Tool.zip`, não o *Source code*. Não descompacte.
 2. No Blender, abra **Edit › Preferences › Add-ons**.
 3. Instale o arquivo:
    - **Blender 4.2 ou mais novo:** abra a seta no canto superior direito e clique em **Install from Disk…**
