@@ -4,10 +4,10 @@
 bl_info = {
     "name": "Ian Modding – Structure Builder",
     "author": "Ian Modding",
-    "version": (1, 1, 0),
+    "version": (1, 2, 0),
     "blender": (3, 0, 0),
     "location": "Visualização 3D > Barra lateral (N) > Ian Modding – Structure Builder",
-    "description": "Cria silos, elevador, secador, peneiras e canos com medidas ajustáveis",
+    "description": "Cria armazém, silos, elevador, secador, peneiras e canos com medidas ajustáveis",
     "doc_url": "https://scriptingblender.vercel.app/structure-builder/",
     "tracker_url": "https://github.com/ianmodding/ian-modding-tool/issues",
     "category": "Add Mesh",
@@ -25,8 +25,8 @@ import bpy.utils.previews
 from bpy.props import PointerProperty, StringProperty
 from bpy.types import Operator, Panel
 
-from . import (canos, elevador, peneira, peneira_ciclone, secador, silo,
-               silo_pes, silo_torre)
+from . import (armazem, canos, elevador, peneira, peneira_ciclone, secador,
+               silo, silo_pes, silo_torre)
 
 # A ordem daqui é a ordem dos blocos no painel.
 ESTRUTURAS = {
@@ -37,6 +37,7 @@ ESTRUTURAS = {
     "secador": secador,
     "peneira_ciclone": peneira_ciclone,
     "peneira": peneira,
+    "armazem": armazem,
     "canos": canos,
 }
 

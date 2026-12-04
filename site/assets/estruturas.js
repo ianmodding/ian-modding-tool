@@ -7,10 +7,10 @@ const $ = (id) => document.getElementById(id);
 const num = (v) => v.toLocaleString('pt-BR', { maximumFractionDigits: 1 });
 
 const CORES = {
-  '#b8f900': ['Escada', 'Plataforma', 'Passarela', 'Armacoes', 'Amarelo', 'Corrimao', 'Portas', 'Molduras'],
-  '#828b74': ['Ferragem', 'Pes', 'Frisos', 'Flanges', 'Base', 'Motor', 'Motores', 'Ventilador', 'Ventiladores', 'Tijolo', 'Estrutura', 'Grade', 'Postes', 'Chapas'],
-  '#aeb6a0': ['Telhado', 'Funil', 'Tampa', 'Saida', 'Transmissao', 'Chamine', 'Venezianas', 'Tubos', 'Ciclone'],
-  '#23271e': ['Escuro', 'Preto', 'Detalhes', 'Cabos'],
+  '#b8f900': ['Escada', 'Plataforma', 'Passarela', 'Armacoes', 'Amarelo', 'Corrimao', 'Portas', 'Molduras', 'Portoes', 'Listra', 'Protecao'],
+  '#828b74': ['Ferragem', 'Pes', 'Frisos', 'Flanges', 'Base', 'Motor', 'Motores', 'Ventilador', 'Ventiladores', 'Tijolo', 'Estrutura', 'Grade', 'Postes', 'Chapas', 'Barrado', 'Trelica', 'Torres', 'Vigas', 'Cumeeira', 'Bica'],
+  '#aeb6a0': ['Telhado', 'Funil', 'Tampa', 'Saida', 'Transmissao', 'Chamine', 'Venezianas', 'Tubos', 'Ciclone', 'Oitoes', 'Cobertura', 'Piso'],
+  '#23271e': ['Escuro', 'Preto', 'Detalhes', 'Cabos', 'Correia'],
 };
 const corDe = (peca) => Object.keys(CORES).find((c) => CORES[c].includes(peca)) || '#d5dbc8';
 

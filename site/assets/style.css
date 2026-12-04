@@ -117,7 +117,7 @@ section>.wrap{padding-block:88px;border-top:1px solid var(--linha)}
 .chips li{border:1px solid var(--linha);border-radius:6px;background:var(--bg);color:var(--suave);font:400 13px/1 var(--mono);padding:6px 9px}
 .p-corrigir svg{display:block;width:100%;max-width:260px;margin-inline:auto}
 figcaption{text-align:center;margin-top:10px;font-size:14px;color:var(--suave)}
-.estruturas{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.estruturas{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .estruturas article{display:flex;flex-direction:column;padding:0 0 22px;overflow:hidden;transition:border-color .2s}
 .estruturas article:hover{border-color:var(--borda)}
 .estruturas article>:not(img){margin-inline:22px}
