@@ -1,0 +1,128 @@
+/* VOICE ocasião: página de apresentação de um add-on
+   IDEA o site é o próprio painel N do Blender, funcionando
+   PICTURE galpão 3D em aço preto, feito com as fórmulas do add-on
+   COLOUR verde da logo, preto, branco levemente verde
+   TYPE Saira Stencil One (letra da logo) + Saira
+   LAYOUT laptop: título e galpão à esquerda, painel à direita; celular: título, galpão, painel */
+:root{color-scheme:dark;--verde:#b2ff00;--preto:#11130d;--claro:#f3f6ea;--cinza:#b9bfa9;--campo:#383c30;--cheio:#4c6a05;--linha:#3a3e31}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--preto);color:var(--claro);font:17px/1.55 Saira,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ol,figure,fieldset{margin:0;padding:0;border:0}
+h1,h2,h3{font-family:"Saira Stencil One",Saira,Impact,sans-serif;font-weight:400;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(32px,4vw,54px)}
+h2{font-size:clamp(30px,3.6vw,48px)}
+h3{font-size:24px}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.pular{position:absolute;left:-999px}
+.pular:focus{left:16px;top:16px;z-index:9;background:var(--preto);color:var(--claro);padding:12px}
+.logo{display:block;width:86px;height:56px;background:currentColor;-webkit-mask:url(logo-mask.png) center/contain no-repeat;mask:url(logo-mask.png) center/contain no-repeat}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;background:var(--preto);color:var(--verde);border:0;border-radius:4px;font:600 18px Saira,sans-serif;text-decoration:none;white-space:nowrap;flex-shrink:0;cursor:pointer}
+.btn:hover{background:#2b3020}
+.btn:active{transform:translateY(1px)}
+section,footer,.hero{padding-inline:max(5vw,16px,calc((100vw - 1320px)/2))}
+section{padding-block:clamp(56px,7vw,104px)}
+.escuro{background:var(--preto);color:var(--claro)}
+.claro{background:var(--claro);color:var(--preto)}
+.verde{background:var(--verde);color:var(--preto)}
+
+.hero{background:var(--verde);color:var(--preto);display:grid;grid-template:"topo topo" auto "titulo painel" auto "cena painel" minmax(300px,1fr)/minmax(0,1fr) 300px;column-gap:32px;min-height:min(100svh,920px);padding-bottom:28px}
+.topo{grid-area:topo;display:flex;align-items:center;justify-content:space-between;padding-block:16px}
+.topo nav{display:flex;gap:28px;font-weight:600}
+.topo nav a{text-decoration:none;padding-block:10px}
+.topo nav a:hover{text-decoration:underline}
+.titulo{grid-area:titulo;padding-top:8px}
+.titulo h1{max-width:17em}
+.chamada{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:20px}
+.cena{grid-area:cena;position:relative}
+.cena canvas,.cena img{position:absolute;inset:0;width:100%;height:100%}
+.cena canvas{cursor:grab;touch-action:pan-y}
+.cena canvas:active{cursor:grabbing}
+.cena img{object-fit:contain}
+.leitura{position:absolute;left:0;bottom:0;font-weight:600;font-size:16px;pointer-events:none}
+.painel{grid-area:painel;align-self:center;background:#1e2118;color:var(--claro);border-radius:6px;padding:14px;font-size:15px;display:grid;gap:12px}
+.painel fieldset{display:grid;gap:3px}
+.painel legend{font-weight:600;padding:0 0 6px}
+.painel legend label{display:flex;gap:8px;align-items:center;cursor:pointer}
+.painel [type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--verde)}
+.campo{position:relative;display:flex;justify-content:space-between;align-items:center;height:34px;padding:0 10px;border-radius:4px;background:linear-gradient(90deg,var(--cheio) var(--p,50%),var(--campo) var(--p,50%));overflow:hidden}
+.campo:hover{filter:brightness(1.15)}
+.campo:focus-within{box-shadow:inset 0 0 0 2px var(--verde)}
+.campo input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.campo output{font-variant-numeric:tabular-nums}
+.painel button{min-height:36px;background:none;border:1px solid #5d634e;border-radius:4px;color:inherit;font:inherit;cursor:pointer}
+.painel button:hover{background:var(--campo)}
+
+.abre{display:grid;grid-template-columns:3fr 2fr;gap:20px 48px;align-items:end;margin-bottom:48px}
+.pecas{display:grid;grid-template:"tes tes pil" auto "ter tel pil" auto/1fr 1fr 250px;gap:56px 48px}
+.pecas article{display:flex;flex-direction:column}
+.pecas p,.corrigir p{color:var(--cinza);margin-top:8px;max-width:60ch}
+.p-tesoura{grid-area:tes}
+.p-pilar{grid-area:pil}
+.p-terca{grid-area:ter}
+.p-telhado{grid-area:tel}
+.fig{position:relative;height:260px;margin-top:20px}
+.p-pilar .fig{flex:1}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font:500 15px Saira,sans-serif;fill:var(--claro);paint-order:stroke;stroke:var(--preto);stroke-width:5px}
+.corrigir{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:32px 48px;align-items:center;margin-top:64px;padding-top:48px;border-top:1px solid var(--linha)}
+.corrigir svg{display:block;width:100%}
+figcaption{margin-top:12px;font-size:16px}
+
+#instalar{display:grid;grid-template-columns:2fr 3fr;gap:40px 80px;align-items:start}
+.lado p{margin:16px 0 24px}
+.lado .menor{margin:16px 0 0}
+.passos{list-style:none;counter-reset:p}
+.passos li{counter-increment:p;display:grid;grid-template-columns:64px 1fr;padding-block:22px;border-top:2px solid var(--preto)}
+.passos li::before{content:counter(p);font:44px/1 "Saira Stencil One",sans-serif;grid-row:span 2}
+.passos p{margin-top:6px}
+kbd{display:inline-block;min-width:28px;text-align:center;background:var(--preto);color:var(--claro);border-radius:4px;font:600 15px/26px Saira,sans-serif}
+
+.duas{display:grid;grid-template-columns:2fr 3fr;gap:32px 80px;align-items:start}
+.faq details{border-top:1px solid var(--linha)}
+.faq summary{padding:18px 0;font-weight:600;font-size:19px;cursor:pointer}
+.faq summary::marker{color:var(--verde)}
+.faq p{padding-bottom:22px;color:var(--cinza);max-width:65ch}
+#apoiar{grid-template-columns:1fr 1fr}
+#apoiar h2+p{margin-top:16px;max-width:56ch}
+.pix label{font-weight:600}
+.linha{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.linha input{flex:1 1 270px;height:52px;padding:0 14px;border:2px solid var(--preto);border-radius:4px;background:var(--claro);color:var(--preto);font:500 16px Saira,sans-serif}
+.status{min-height:28px;font-weight:600}
+.pix p a{display:inline-block;margin-right:20px;padding-block:6px;font-weight:600}
+footer{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between;padding-block:40px}
+footer .logo{color:var(--verde)}
+footer nav{display:flex;flex-wrap:wrap;gap:4px 28px}
+footer nav a{padding-block:8px}
+.erro{background:var(--verde);color:var(--preto)}
+.erro main{padding:15vh max(5vw,16px)}
+.erro p{margin-top:20px}
+
+@media(max-width:1000px){
+.hero{grid-template-columns:minmax(0,1fr) 260px;column-gap:20px;min-height:0}
+.pecas{grid-template:"tes tes" auto "ter tel" auto "pil pil" auto/1fr 1fr;gap:48px 32px}
+.p-pilar .fig{flex:none;height:130px}
+.duas,#instalar{column-gap:40px}
+.corrigir{grid-template-columns:1fr 1fr}
+.corrigir>div{grid-column:1/-1}
+}
+@media(max-width:640px){
+.hero{grid-template:"topo" auto "titulo" auto "cena" 300px "painel" auto/minmax(0,1fr);min-height:0;row-gap:8px}
+.topo{padding-block:10px}
+.topo nav{gap:14px;font-size:15px}
+.topo .logo{width:58px;height:38px}
+.titulo{padding-top:0}
+.chamada{margin-top:14px;font-size:15px;flex-wrap:nowrap;gap:14px;line-height:1.35}
+.painel{align-self:auto;margin-top:8px}
+.campo{height:44px}
+.painel button,.painel legend label{min-height:44px}
+.abre,.pecas,.corrigir,#instalar,.duas,#apoiar{grid-template:none;grid-template-columns:minmax(0,1fr)}
+.pecas>article{grid-area:auto}
+.p-tesoura .fig{height:170px}
+.p-telhado .fig{height:190px}
+.p-pilar{order:4}
+.abre{margin-bottom:36px}
+.passos li{grid-template-columns:48px 1fr}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

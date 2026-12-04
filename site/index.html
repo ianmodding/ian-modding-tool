@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ian Modding Tool | Galpões metálicos no Blender</title>
+<meta name="description" content="Add-on gratuito para Blender que cria tesouras, terças, telhado e pilares de galpões metálicos com as medidas que você escolher.">
+<meta name="author" content="Ian Modding">
+<meta name="theme-color" content="#b2ff00">
+<link rel="canonical" href="https://scriptingblender.vercel.app/">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Ian Modding">
+<meta property="og:title" content="Ian Modding Tool: galpões metálicos no Blender">
+<meta property="og:description" content="Add-on gratuito. Escolha as medidas, clique em Criar e a estrutura aparece na cena.">
+<meta property="og:url" content="https://scriptingblender.vercel.app/">
+<meta property="og:image" content="https://scriptingblender.vercel.app/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Ian Modding Tool","applicationCategory":"MultimediaApplication","operatingSystem":"Windows, macOS, Linux","softwareVersion":"1.6.0","inLanguage":"pt-BR","url":"https://scriptingblender.vercel.app/","downloadUrl":"https://github.com/ianmodding/ian-modding-tool/releases/latest/download/Addon.Ian.Modding.Tool.zip","author":{"@type":"Person","name":"Ian Modding","url":"https://ianmodding.vercel.app/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"}}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Stencil+One&family=Saira:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/main.js"></script>
+</head>
+<body>
+<a class="pular" href="#pecas">Pular para o conteúdo</a>
+
+<div class="hero" id="topo">
+  <header class="topo">
+    <a class="marca" href="#topo" aria-label="Ian Modding Tool, início"><i class="logo"></i></a>
+    <nav aria-label="Seções">
+      <a href="#pecas">Peças</a>
+      <a href="#instalar">Instalar</a>
+      <a href="#duvidas">Dúvidas</a>
+      <a href="#apoiar">Apoiar</a>
+    </nav>
+  </header>
+
+  <div class="titulo">
+    <h1>Galpões metálicos no Blender, nas suas medidas</h1>
+    <div class="chamada">
+      <a class="btn" href="https://github.com/ianmodding/ian-modding-tool/releases/latest/download/Addon.Ian.Modding.Tool.zip">Baixar grátis</a>
+      <p>Add-on para Blender 3.0 ou mais novo. Versão 1.6.0.</p>
+    </div>
+  </div>
+
+  <div class="cena">
+    <canvas id="galpao" tabindex="0" role="img" aria-label="Galpão metálico em 3D que muda com as medidas do painel. Arraste ou use as setas para girar."></canvas>
+    <p class="leitura" id="leitura"></p>
+  </div>
+
+  <form class="painel" id="painel" aria-label="Medidas do galpão">
+    <fieldset>
+      <legend>Tesouras</legend>
+      <label class="campo"><span>Largura</span><output>23 m</output><input type="range" name="largura" min="8" max="40" step="0.5" value="23" data-u=" m"></label>
+      <label class="campo"><span>Subida do telhado</span><output>1,8 m</output><input type="range" name="subida" min="0" max="6" step="0.1" value="1.8" data-u=" m"></label>
+      <label class="campo"><span>Divisões por lado</span><output>6</output><input type="range" name="divisoes" min="2" max="12" step="1" value="6" data-u=""></label>
+      <label class="campo"><span>Quantidade</span><output>5</output><input type="range" name="quantidade" min="2" max="12" step="1" value="5" data-u=""></label>
+      <label class="campo"><span>Distância entre elas</span><output>5 m</output><input type="range" name="distancia" min="2" max="10" step="0.5" value="5" data-u=" m"></label>
+    </fieldset>
+    <fieldset>
+      <legend><label><input type="checkbox" name="tercas" checked> Terças</label></legend>
+      <label class="campo"><span>Terças por lado</span><output>6</output><input type="range" name="por_lado" min="2" max="12" step="1" value="6" data-u=""></label>
+    </fieldset>
+    <fieldset>
+      <legend><label><input type="checkbox" name="telhado" checked> Telhado</label></legend>
+    </fieldset>
+    <fieldset>
+      <legend><label><input type="checkbox" name="pilares" checked> Pilares</label></legend>
+      <label class="campo"><span>Altura</span><output>6 m</output><input type="range" name="altura" min="3" max="12" step="0.5" value="6" data-u=" m"></label>
+    </fieldset>
+    <button type="reset">Voltar às medidas iniciais</button>
+  </form>
+</div>
+
+<main>
+<section class="escuro" id="pecas">
+  <div class="abre">
+    <h2>Cinco botões montam o galpão inteiro</h2>
+    <p>Cada peça tem um bloco próprio na barra lateral do Blender. Você ajusta as medidas e clica em Criar.</p>
+  </div>
+  <div class="pecas">
+    <article class="p-tesoura">
+      <h3>Tesouras</h3>
+      <p>A treliça que segura o telhado. O add-on cria uma fileira inteira de uma vez, com a distância que você escolher.</p>
+      <div class="fig"><svg id="d-tesoura" role="img" aria-label="Tesoura vista de frente, com as medidas de largura e altura"></svg></div>
+    </article>
+    <article class="p-pilar">
+      <h3>Pilares</h3>
+      <p>Treliça reta com altura, largura e número de quadros ajustáveis.</p>
+      <div class="fig"><svg id="d-pilar" role="img" aria-label="Pilar treliçado com seis quadros"></svg></div>
+    </article>
+    <article class="p-terca">
+      <h3>Terças</h3>
+      <p>Barras em perfil U sobre as tesouras selecionadas, já na inclinação do telhado.</p>
+      <div class="fig"><svg id="d-terca" role="img" aria-label="Perfil em U da terça, com 6 cm de largura, 12 cm de altura e chapa de 1,2 cm"></svg></div>
+    </article>
+    <article class="p-telhado">
+      <h3>Telhado</h3>
+      <p>Telha lisa e cumeeira em duas águas, com UV pronto para a sua textura.</p>
+      <div class="fig"><svg id="d-telhado" role="img" aria-label="Encontro das telhas no topo, coberto pela cumeeira"></svg></div>
+    </article>
+  </div>
+  <div class="corrigir">
+    <div>
+      <h3>Corrigir faces</h3>
+      <p>As barras nascem soltas e se atravessam nos encontros. Este botão une tudo em uma malha só e apaga as faces escondidas. Use por último e salve o arquivo antes.</p>
+    </div>
+    <figure>
+      <svg viewBox="0 0 240 130" aria-hidden="true"><g fill="none" stroke="#f3f6ea" stroke-width="2"><path d="M10 50H230V80H10Z"/><path d="M105 5H135V125H105Z"/><path d="M42 5 72 5 198 125 168 125Z"/></g></svg>
+      <figcaption>Antes: três barras se atravessam</figcaption>
+    </figure>
+    <figure>
+      <svg viewBox="0 0 240 130" aria-hidden="true"><defs><g id="barras"><path d="M10 50H230V80H10Z"/><path d="M105 5H135V125H105Z"/><path d="M42 5 72 5 198 125 168 125Z"/></g></defs><use href="#barras" fill="#b2ff00" stroke="#b2ff00" stroke-width="4"/><use href="#barras" fill="#11130d"/></svg>
+      <figcaption>Depois: uma malha só</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="claro" id="instalar">
+  <div class="lado">
+    <h2>Instale sem descompactar o ZIP</h2>
+    <p>O add-on é gratuito, tem código aberto e funciona sem internet.</p>
+    <a class="btn" href="https://github.com/ianmodding/ian-modding-tool/releases/latest/download/Addon.Ian.Modding.Tool.zip">Baixar o ZIP</a>
+    <p class="menor"><a href="https://github.com/ianmodding/ian-modding-tool/releases">Ver todas as versões</a></p>
+  </div>
+  <ol class="passos">
+    <li><h3>Abra a lista de add-ons</h3><p>No Blender, vá em <b>Edit › Preferences › Add-ons</b>.</p></li>
+    <li><h3>Escolha o arquivo ZIP</h3><p>Até o Blender 4.1, clique em <b>Install…</b><br>Do 4.2 em diante, abra a seta no canto superior direito e clique em <b>Install from Disk…</b></p></li>
+    <li><h3>Ative o Ian Modding Tool</h3><p>Marque a caixa ao lado do nome, se ela ainda estiver vazia.</p></li>
+    <li><h3>Abra o painel</h3><p>Na viewport 3D, aperte <kbd>N</kbd> e clique na aba <b>Ian Modding</b>.</p></li>
+  </ol>
+</section>
+
+<section class="escuro duas" id="duvidas">
+  <h2>Dúvidas de quem está começando</h2>
+  <div class="faq">
+    <details open><summary>Como coloco pilares nos dois lados?</summary><p>Cada clique cria uma fileira a partir do cursor 3D. Posicione o cursor em um lado do galpão e crie os pilares. Depois leve o cursor para o outro lado e crie de novo.</p></details>
+    <details><summary>O botão de terças ou de telhado deu erro. Por quê?</summary><p>Os dois usam as tesouras como base. Selecione todas as tesouras antes de clicar em Criar.</p></details>
+    <details><summary>O telhado vem com espessura?</summary><p>Sim, pelo modificador Solidify. Aplique o modificador antes de exportar o modelo.</p></details>
+    <details><summary>Dá para fazer telhado em arco?</summary><p>Ainda não. Hoje o telhado é de duas águas. O galpão em arco está nos planos.</p></details>
+    <details><summary>Encontrei um problema. Onde aviso?</summary><p>Abra um aviso <a href="https://github.com/ianmodding/ian-modding-tool/issues">no GitHub</a> com a mensagem que apareceu e a sua versão do Blender.</p></details>
+  </div>
+</section>
+
+<section class="verde duas" id="apoiar">
+  <div>
+    <h2>Ajude a criar as próximas ferramentas</h2>
+    <p>Doar é opcional, e o add-on é o mesmo para todo mundo. Estão nos planos silos, elevadores, secadores, galpões em arco, esteiras e tubulações.</p>
+  </div>
+  <div class="pix">
+    <label for="pix">Chave Pix de Ian Modding</label>
+    <div class="linha">
+      <input id="pix" readonly value="ianmoddingoficial@gmail.com">
+      <button class="btn" type="button" id="copiar">Copiar</button>
+    </div>
+    <p class="status" id="status" role="status"></p>
+    <p><a href="https://buymeacoffee.com/ianmodding">Buy Me a Coffee</a> <a href="https://ianmodding.vercel.app/apoiar">Outras formas de apoiar</a></p>
+  </div>
+</section>
+</main>
+
+<footer class="escuro">
+  <i class="logo"></i>
+  <nav aria-label="Links do rodapé">
+    <a href="https://ianmodding.vercel.app/">Portfólio</a>
+    <a href="https://www.youtube.com/@ianmodding">YouTube</a>
+    <a href="https://discord.com/invite/6YZZzh5cJq">Discord</a>
+    <a href="https://github.com/ianmodding/ian-modding-tool">GitHub</a>
+    <a href="https://github.com/ianmodding/ian-modding-tool/blob/main/LICENSE">Licença MIT</a>
+  </nav>
+</footer>
+</body>
+</html>
