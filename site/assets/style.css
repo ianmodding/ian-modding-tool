@@ -35,7 +35,7 @@ code{font:500 .88em var(--mono);background:var(--bg);border:1px solid var(--linh
 .topo .wrap{display:flex;align-items:center;gap:28px;height:68px}
 .marca{display:flex;align-items:center;gap:12px;margin-right:auto;font:700 18px "Space Grotesk",sans-serif;text-decoration:none;white-space:nowrap}
 .topo nav{display:flex;gap:26px}
-.topo nav a{color:var(--suave);font-size:15px;font-weight:500;text-decoration:none;padding-block:10px}
+.topo nav a{white-space:nowrap;color:var(--suave);font-size:15px;font-weight:500;text-decoration:none;padding-block:10px}
 .topo nav a:hover{color:var(--fg)}
 .topo .btn{min-height:42px;padding:0 18px;font-size:15px;border-radius:10px}
 
@@ -181,7 +181,53 @@ footer::before{content:"";position:absolute;inset:0 0 auto;height:2px;background
 .erro main{width:min(1240px,90vw);margin:auto;padding-block:20vh}
 .erro p{margin-top:20px}
 
+.docs{display:grid;grid-template-columns:210px minmax(0,1fr);gap:72px;align-items:start}
+.indice{position:sticky;top:68px;max-height:calc(100vh - 68px);overflow-y:auto;padding-block:56px 32px;font-size:15px}
+.indice p{margin:22px 0 6px;font-weight:600}
+.indice p:first-child{margin-top:0}
+.indice a{display:block;padding:5px 0 5px 14px;border-left:2px solid var(--linha);color:var(--suave);text-decoration:none}
+.indice a:hover{color:var(--fg)}
+.indice [aria-current]{color:var(--fg);border-color:var(--acento)}
+.topo [aria-current]{color:var(--fg)}
+.texto{padding-block:56px 88px}
+.texto section{padding-top:56px}
+.texto section+section{margin-top:56px;border-top:1px solid var(--linha)}
+.texto h2{font-size:clamp(26px,2.6vw,32px)}
+.texto p,.etapas{max-width:68ch}
+.texto section>p{margin-top:14px;color:var(--suave)}
+.texto .etapas+p,.texto .faq{margin-top:24px}
+.texto strong{color:var(--fg);font-weight:600}
+.texto a{color:var(--acento)}
+.texto .duas{grid-template-columns:1fr 280px;gap:36px 56px}
+.figura{display:block;width:min(720px,100%);height:auto;margin-top:24px;border:1px solid var(--linha);border-radius:var(--raio)}
+.texto .tutorial{margin:24px 0 0;width:min(760px,100%)}
+.etapas{display:grid;gap:14px;margin-top:24px;counter-reset:e}
+.etapas>li{position:relative;padding-left:44px;counter-increment:e}
+.etapas>li::before{content:counter(e);position:absolute;left:0;top:-1px;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--verde);color:var(--preto);font:700 15px "Space Grotesk",sans-serif}
+.etapas ul{display:grid;gap:6px;margin-top:8px}
+.etapas code{overflow-wrap:anywhere}
+.campos{margin-top:12px;border:1px solid var(--linha);border-radius:12px;background:var(--card)}
+section>.campos:first-of-type{margin-top:24px}
+.campos summary{padding:13px 18px;font-weight:600;cursor:pointer}
+.campos summary:hover{color:var(--acento)}
+.campos table{width:100%;border-collapse:collapse;font-size:15px}
+.campos th,.campos td{padding:9px 18px;border-top:1px solid var(--linha);text-align:left;font-weight:500;vertical-align:top}
+.campos th:last-child,.campos td{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.campos thead th{color:var(--suave);font-size:14px}
+.campos small{display:block;color:var(--suave);font-size:14px;font-weight:400}
+.peca{display:grid;grid-template-columns:240px minmax(0,1fr);gap:0 24px;align-items:center;margin-top:36px}
+.peca img{display:block;width:100%;height:auto;border-radius:12px}
+.peca p{margin-top:8px;color:var(--suave)}
+.peca .campos{grid-column:1/-1;margin-top:16px}
+
 @media(max-width:1000px){
+.docs{grid-template-columns:minmax(0,1fr);gap:0}
+.indice{z-index:10;display:flex;max-height:none;margin-inline:-5vw;padding:0 5vw;overflow-x:auto;background:var(--bg);border-bottom:1px solid var(--linha);scrollbar-width:none}
+.indice p{display:none}
+.indice ul{display:flex;flex:none}
+.indice a{padding:12px 12px 10px;border:0;border-bottom:2px solid transparent;white-space:nowrap}
+.texto{padding-top:36px}
+.texto section{scroll-margin-top:36px}
 .intro{grid-template-columns:minmax(0,1fr);gap:16px}
 .janela{grid-template-columns:minmax(0,1fr) 250px;height:480px}
 .dados div:nth-child(-n+3){display:none}
@@ -203,7 +249,7 @@ section>.wrap{padding-block:60px}
 .pe{grid-template-columns:repeat(3,minmax(0,1fr));padding-block:48px 28px}
 .pe>div:first-child{grid-column:1/-1}
 }
-@media(max-width:900px){.topo nav{display:none}}
+@media(max-width:1060px){.topo nav{display:none}}
 @media(max-width:640px){
 
 .topo .wrap{gap:10px}
@@ -234,6 +280,9 @@ section>.wrap{padding-block:60px}
 .baixar{padding:28px 22px}
 .baixar>div,.baixar .btn,.linha .btn{width:100%}
 .outros .btn{flex:1}
+.texto .duas{grid-template-columns:minmax(0,1fr)}
+.peca{grid-template-columns:minmax(0,1fr);gap:16px}
+.peca .campos{margin-top:0}
 .pe{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 20px}
 .abre{margin-bottom:32px}
 }

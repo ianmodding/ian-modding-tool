@@ -12,7 +12,7 @@ Add-on gratuito que cria tesouras, terças, telhado e pilares por um painel na b
 ![Gratuito](https://img.shields.io/badge/pre%C3%A7o-gr%C3%A1tis-B8F900?style=flat-square&labelColor=171A14)
 [![Licença: GPL 3.0 ou posterior](https://img.shields.io/badge/licen%C3%A7a-GPL%203.0%2B-B8F900?style=flat-square&labelColor=171A14)](LICENSE)
 
-### [Baixar o add-on](https://github.com/ianmodding/ian-modding-tool/releases) · [Testar no site](https://scriptingblender.vercel.app/) · [Apoiar](https://scriptingblender.vercel.app/#apoiar)
+### [Baixar o add-on](https://github.com/ianmodding/ian-modding-tool/releases) · [Testar no site](https://scriptingblender.vercel.app/) · [Documentação](https://scriptingblender.vercel.app/docs/) · [Apoiar](https://scriptingblender.vercel.app/#apoiar)
 
 <img src="assets/demo.gif" width="100%" alt="Galpão sendo montado: pilares, tesouras, terças e telhado">
 

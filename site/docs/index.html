@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Documentação dos add-ons | Ian Modding</title>
+<meta name="description" content="Como instalar e usar o Ian Modding Tool e o Structure Builder no Blender, com vídeos, passo a passo e todas as medidas.">
+<meta name="author" content="Ian Modding">
+<meta name="theme-color" content="#0b0c0a">
+<link rel="canonical" href="https://scriptingblender.vercel.app/docs/">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Ian Modding">
+<meta property="og:title" content="Documentação dos add-ons | Ian Modding">
+<meta property="og:description" content="Como instalar e usar o Ian Modding Tool e o Structure Builder no Blender, com vídeos, passo a passo e todas as medidas.">
+<meta property="og:url" content="https://scriptingblender.vercel.app/docs/">
+<meta property="og:image" content="https://scriptingblender.vercel.app/og-image.png?v=3">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+// tema escolhido pela pessoa, aplicado antes de a página aparecer
+try { if (localStorage.getItem('tema') === 'light') document.documentElement.dataset.theme = 'light'; } catch {}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/tema.js"></script>
+</head>
+<body id="topo">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="topo">
+  <div class="wrap">
+    <a class="marca" href="/"><i class="logo"></i>Ian Modding</a>
+    <nav aria-label="Páginas">
+      <a href="/">Ian Modding Tool</a>
+      <a href="/structure-builder/">Structure Builder</a>
+      <a href="/docs/" aria-current="page">Documentação</a>
+    </nav>
+    <button class="tema" id="tema" type="button" aria-label="Mudar para o tema claro">
+      <svg class="sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="lua" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+    </button>
+    <a class="btn verde" href="https://github.com/ianmodding/ian-modding-tool/releases" target="_blank" rel="noopener">Baixar</a>
+  </div>
+</header>
+
+<main id="conteudo" class="wrap docs">
+<nav class="indice" aria-label="Índice"><p>Começo</p><ul><li><a href="#inicio">Os dois add-ons</a></li><li><a href="#instalar">Instalar</a></li><li><a href="#atualizar">Atualizar</a></li></ul><p>Ian Modding Tool</p><ul><li><a href="#galpao">Montar um galpão</a></li><li><a href="#blocos">Medidas de cada peça</a></li><li><a href="#arco">Galpão em arco</a></li><li><a href="#corrigir">Corrigir faces</a></li></ul><p>Structure Builder</p><ul><li><a href="#estruturas">Criar uma estrutura</a></li><li><a href="#canos">Ligar os canos</a></li><li><a href="#lista">Todas as estruturas</a></li></ul><p>Ajuda</p><ul><li><a href="#texturas">Texturas e exportação</a></li><li><a href="#problemas">Problemas comuns</a></li><li><a href="#contato">Licença e contato</a></li></ul></nav>
+<div class="texto">
+<header>
+<span class="rotulo">Documentação</span>
+<h1>Como usar os add-ons</h1>
+</header>
+
+<section id="inicio">
+<div class="duas" id="video">
+<div>
+<h2>Os dois add-ons</h2>
+<p>O <strong>Ian Modding Tool</strong> cria galpões metálicos: tesouras, terças, telhado e pilares.</p>
+<p>O <strong>Structure Builder</strong> cria o que fica em volta: silos, elevador, secador, peneiras, armazém e canos.</p>
+<p>São gratuitos e separados. Você pode instalar só um ou usar os dois juntos.</p>
+</div>
+<video src="/assets/video.mp4" poster="/assets/video.jpg" width="720" height="1280" controls playsinline preload="none" aria-label="Vídeo de 36 segundos com as estruturas criadas pelos dois add-ons"></video>
+</div>
+</section>
+
+<section id="instalar">
+<h2>Instalar</h2>
+<p>Você precisa do Blender 3.0 ou mais novo. Os passos são iguais para os dois.</p>
+<ol class="etapas">
+<li>Na página de <a href="https://github.com/ianmodding/ian-modding-tool/releases" target="_blank" rel="noopener">Releases</a>, baixe o ZIP do add-on. Não baixe o <code>Source code</code> e não descompacte.
+<ul><li><code>Addon.Ian.Modding.Tool.zip</code></li><li><code>Addon.Ian.Structure.Builder.zip</code></li></ul></li>
+<li>No Blender, abra <code>Edit › Preferences › Add-ons</code>.</li>
+<li>Clique em <code>Install…</code> e escolha o ZIP. Do Blender 4.2 em diante, a opção é <code>Install from Disk…</code>, na seta do canto.</li>
+<li>Marque a caixa do add-on, se ela não estiver marcada.</li>
+<li>Na viewport 3D, aperte <kbd>N</kbd>. Cada add-on tem a própria aba na lateral.</li>
+</ol>
+</section>
+
+<section id="atualizar">
+<h2>Atualizar</h2>
+<p>Quando sai uma versão nova, o Ian Modding Tool mostra o bloco <strong>Atualização disponível</strong> no painel. O Structure Builder não avisa, então confira a página de Releases de vez em quando.</p>
+<p>Para atualizar, baixe o ZIP novo, instale do mesmo jeito e reinicie o Blender.</p>
+</section>
+
+<section id="galpao">
+<span class="rotulo">Ian Modding Tool</span>
+<h2>Montar um galpão</h2>
+<p>Este exemplo faz um galpão de 23 × 20 m com pilares de 6 m. Os valores que não aparecem aqui ficam no padrão.</p>
+<img class="figura" src="/assets/galpao.png" width="822" height="477" loading="lazy" alt="Galpão com cinco tesouras, telhado e pilares dos dois lados">
+<ol class="etapas">
+<li><strong>Suba o cursor 3D.</strong> Aperte <kbd>N</kbd>, abra a aba <code>View</code> e, em <code>3D Cursor</code>, coloque X&nbsp;0, Y&nbsp;0 e Z&nbsp;6. É a altura dos pilares.</li>
+<li><strong>Crie as tesouras.</strong> Na aba <code>Ian Modding Tool</code>, coloque Quantidade&nbsp;5 e clique em Criar tesouras. Elas já ficam selecionadas.</li>
+<li><strong>Crie as terças</strong> com as tesouras ainda selecionadas.</li>
+<li><strong>Crie o telhado</strong> sem mudar a seleção. Antes, em Beiral na frente e no fundo, use 0,1&nbsp;m, que é o beiral das terças.</li>
+<li><strong>Crie os pilares de um lado.</strong> Leve o cursor para X&nbsp;−11,2, Y&nbsp;0 e Z&nbsp;0. Coloque Quantidade&nbsp;5 e clique em Criar pilares.</li>
+<li><strong>Crie os do outro lado.</strong> Mude só o X do cursor para 11,2 e clique de novo.</li>
+</ol>
+<p class="nota"><strong>Outra largura?</strong> O X dos pilares é metade da largura do galpão menos metade da largura do pilar. Aqui, 11,5 − 0,3 = 11,2.</p>
+</section>
+
+<section id="blocos">
+<h2>Medidas de cada peça</h2>
+<p>Mudar um valor no painel não altera o que já foi criado. Apague a peça e crie de novo.</p>
+<details class="campos"><summary>Tesouras</summary><table><thead><tr><th scope="col">Campo</th><th scope="col">Padrão</th></tr></thead><tbody>
+<tr><th scope="row">Largura<small>Largura do galpão, de uma ponta à outra</small></th><td>23 m</td></tr>
+<tr><th scope="row">Subida do telhado<small>Quanto o meio sobe em relação às pontas</small></th><td>1,8 m</td></tr>
+<tr><th scope="row">Altura nas pontas</th><td>0,9 m</td></tr>
+<tr><th scope="row">Altura no meio</th><td>1,6 m</td></tr>
+<tr><th scope="row">Divisões por lado<small>Quadros da treliça em cada lado</small></th><td>6</td></tr>
+<tr><th scope="row">Espessura das barras</th><td>0,15 m</td></tr>
+<tr><th scope="row">Quantidade</th><td>1</td></tr>
+<tr><th scope="row">Distância entre elas</th><td>5 m</td></tr>
+<tr><th scope="row">Começar no cursor 3D<small>Desligado, começa na origem da cena</small></th><td>ligado</td></tr>
+</tbody></table></details>
+<details class="campos"><summary>Terças</summary><table><thead><tr><th scope="col">Campo</th><th scope="col">Padrão</th></tr></thead><tbody>
+<tr><th scope="row">Terças por lado</th><td>6</td></tr>
+<tr><th scope="row">Largura</th><td>0,06 m</td></tr>
+<tr><th scope="row">Altura</th><td>0,12 m</td></tr>
+<tr><th scope="row">Grossura da chapa</th><td>0,012 m</td></tr>
+<tr><th scope="row">Beiral nas pontas<small>Quanto passa da primeira e da última tesoura</small></th><td>0,1 m</td></tr>
+<tr><th scope="row">Distância até o bico<small>Da última terça até o topo do telhado</small></th><td>0,2 m</td></tr>
+<tr><th scope="row">Distância até a beirada<small>Da primeira terça até a beirada do telhado</small></th><td>0,1 m</td></tr>
+</tbody></table></details>
+<details class="campos"><summary>Telhado</summary><table><thead><tr><th scope="col">Campo</th><th scope="col">Padrão</th></tr></thead><tbody>
+<tr><th scope="row">Altura das terças<small>Use o mesmo valor da altura das terças</small></th><td>0,12 m</td></tr>
+<tr><th scope="row">Beiral na frente e no fundo<small>Use o mesmo valor do beiral das terças</small></th><td>0,3 m</td></tr>
+<tr><th scope="row">Beiral nas laterais</th><td>0,2 m</td></tr>
+<tr><th scope="row">Espessura da telha</th><td>0,005 m</td></tr>
+<tr><th scope="row">Largura da cumeeira<small>Largura de cada lado</small></th><td>0,25 m</td></tr>
+<tr><th scope="row">Tamanho da textura<small>Metros que a textura cobre antes de repetir</small></th><td>1 m</td></tr>
+</tbody></table></details>
+<details class="campos"><summary>Pilares</summary><table><thead><tr><th scope="col">Campo</th><th scope="col">Padrão</th></tr></thead><tbody>
+<tr><th scope="row">Altura</th><td>6 m</td></tr>
+<tr><th scope="row">Largura<small>Entre as duas barras</small></th><td>0,6 m</td></tr>
+<tr><th scope="row">Quadros<small>Quadros da treliça</small></th><td>6</td></tr>
+<tr><th scope="row">Espessura das barras</th><td>0,08 m</td></tr>
+<tr><th scope="row">Quantidade</th><td>4</td></tr>
+<tr><th scope="row">Distância entre eles</th><td>5 m</td></tr>
+<tr><th scope="row">Começar no cursor 3D<small>Desligado, começa na origem da cena</small></th><td>ligado</td></tr>
+</tbody></table></details>
+</section>
+
+<section id="arco">
+<h2>Galpão em arco</h2>
+<p>Este bloco cria tesouras curvas, terças e telhado com um clique. Você não precisa selecionar nada antes. Os pilares são criados à parte, no bloco Pilares.</p>
+<img class="figura" src="/assets/arco.jpg" width="720" height="480" loading="lazy" alt="Galpão em arco com seis tesouras curvas">
+<details class="campos"><summary>Campos e valores padrão</summary><table><thead><tr><th scope="col">Campo</th><th scope="col">Padrão</th></tr></thead><tbody>
+<tr><th scope="row">Largura</th><td>20 m</td></tr>
+<tr><th scope="row">Subida do arco<small>O limite é metade da largura</small></th><td>3 m</td></tr>
+<tr><th scope="row">Altura da treliça</th><td>0,5 m</td></tr>
+<tr><th scope="row">Divisões por lado</th><td>16</td></tr>
+<tr><th scope="row">Espessura das barras</th><td>0,07 m</td></tr>
+<tr><th scope="row">Tesouras</th><td>6</td></tr>
+<tr><th scope="row">Distância entre elas</th><td>5 m</td></tr>
+<tr><th scope="row">Terças</th><td>9</td></tr>
+<tr><th scope="row">Largura da terça</th><td>0,06 m</td></tr>
+<tr><th scope="row">Altura da terça</th><td>0,12 m</td></tr>
+<tr><th scope="row">Grossura da chapa</th><td>0,008 m</td></tr>
+<tr><th scope="row">Beiral na frente e no fundo</th><td>0,3 m</td></tr>
+<tr><th scope="row">Beiral nas laterais</th><td>0,5 m</td></tr>
+<tr><th scope="row">Espessura da telha</th><td>0,005 m</td></tr>
+<tr><th scope="row">Tamanho da textura<small>Metros que a textura cobre antes de repetir</small></th><td>1 m</td></tr>
+</tbody></table></details>
+</section>
+
+<section id="corrigir">
+<h2>Corrigir faces</h2>
+<p>As barras das tesouras e dos pilares se atravessam nos encontros. Este botão une tudo em uma malha só e apaga as faces escondidas.</p>
+<ol class="etapas">
+<li>Deixe para o final, com o galpão pronto.</li>
+<li>Salve o arquivo.</li>
+<li>Selecione as tesouras ou os pilares e clique em Corrigir faces.</li>
+</ol>
+</section>
+
+<section id="estruturas">
+<span class="rotulo">Structure Builder</span>
+<h2>Criar uma estrutura</h2>
+<ol class="etapas">
+<li>Coloque o cursor 3D onde a estrutura vai ficar, com <kbd>Shift</kbd> + botão direito.</li>
+<li>Na aba <code>Ian Modding – Structure Builder</code>, abra o bloco da estrutura e ajuste as medidas.</li>
+<li>Clique em Criar.</li>
+</ol>
+<p>As peças vêm separadas e já selecionadas. Para mover a estrutura inteira, aperte <kbd>G</kbd> logo depois de criar.</p>
+</section>
+
+<section id="canos">
+<h2>Ligar os canos</h2>
+<p>Os canos são a única estrutura que não nasce no cursor. Você marca a saída e os destinos com Empties, e o add-on cria os canos entre eles.</p>
+<video class="tutorial" src="/structure-builder/canos.mp4" poster="/structure-builder/canos-video.jpg" width="1440" height="1080" controls playsinline preload="none" aria-label="Vídeo sem som, com legendas: como ligar os canos do elevador até os silos no Blender"></video>
+<ol class="etapas">
+<li>Clique com <kbd>Shift</kbd> + botão direito embaixo da caixa de saída do elevador.</li>
+<li>Aperte <kbd>Shift</kbd> + <kbd>A</kbd> e escolha <code>Empty › Plain Axes</code>.</li>
+<li>Desça um pouco o ponto: <kbd>G</kbd>, <kbd>Z</kbd>, <code>-0.8</code>, <kbd>Enter</kbd>.</li>
+<li>Coloque um Empty em cima de cada silo.</li>
+<li>Selecione os pontos dos silos com <kbd>Shift</kbd> e <strong>deixe a saída por último</strong>.</li>
+<li>Clique em Criar canos.</li>
+</ol>
+<details class="campos"><summary>Campos e valores padrão</summary><table><thead><tr><th scope="col">Campo</th><th scope="col">Padrão</th></tr></thead><tbody>
+<tr><th scope="row">Raio do cano</th><td>0,18 m</td></tr>
+<tr><th scope="row">Lados do cano</th><td>12</td></tr>
+<tr><th scope="row">Distância dos flanges</th><td>3 m</td></tr>
+<tr><th scope="row">Bocal na saída<small>Cano em pé na saída. Use 0 para não criar</small></th><td>1 m</td></tr>
+<tr><th scope="row">Bocal na chegada<small>Cano em pé na chegada. Use 0 para não criar</small></th><td>0,5 m</td></tr>
+<tr><th scope="row">Armações por cano<small>Use 0 para criar sem armação e sem cabos</small></th><td>1</td></tr>
+<tr><th scope="row">Cano mínimo<small>Canos menores que isso não recebem armação</small></th><td>5 m</td></tr>
+<tr><th scope="row">Tamanho da armação<small>Do cano até os cantos do quadrado</small></th><td>0,7 m</td></tr>
+<tr><th scope="row">Grossura da armação</th><td>0,06 m</td></tr>
+<tr><th scope="row">Raio do cabo</th><td>0,012 m</td></tr>
+<tr><th scope="row">Tamanho da textura<small>Metros que a textura cobre antes de repetir</small></th><td>1 m</td></tr>
+</tbody></table></details>
+</section>
+
+<section id="lista">
+<h2>Todas as estruturas</h2>
+<article class="peca" id="silo">
+<img src="/structure-builder/silo.jpg" width="720" height="480" loading="lazy" alt="Silo grande no Blender">
+<div><h3>Silo grande</h3><p>Silo de chapa apoiado no chão, com escada, respiros e ventilador. Com mais de um, eles saem em fila.</p></div>
+<details class="campos"><summary>Campos e valores padrão</summary><table><thead><tr><th scope="col">Campo</th><th scope="col">Padrão</th></tr></thead><tbody>
+<tr><th scope="row">Raio</th><td>5 m</td></tr>
+<tr><th scope="row">Altura da parede</th><td>10 m</td></tr>
+<tr><th scope="row">Altura do telhado</th><td>2,8 m</td></tr>
+<tr><th scope="row">Quantidade</th><td>2</td></tr>
+<tr><th scope="row">Vão entre os silos</th><td>2 m</td></tr>
+<tr><th scope="row">Montantes<small>Barras em pé na parede</small></th><td>18</td></tr>
+<tr><th scope="row">Nervuras do telhado</th><td>36</td></tr>
+<tr><th scope="row">Respiros</th><td>10</td></tr>
+<tr><th scope="row">Gaiola na escada</th><td>ligado</td></tr>
+<tr><th scope="row">Posição da escada</th><td>−90°</td></tr>
+<tr><th scope="row">Ventilador</th><td>ligado</td></tr>
+<tr><th scope="row">Posição do ventilador</th><td>90°</td></tr>
+<tr><th scope="row">Tamanho da textura<small>Metros que a textura cobre antes de repetir</small></th><td>2 m</td></tr>
+</tbody></table></details>
+</article>
+<article class="peca" id="silo_pes">
+<img src="/structure-builder/silo_pes.jpg" width="720" height="480" loading="lazy" alt="Silo com pés no Blender">
+<div><h3>Silo com pés</h3><p>Silo menor, sobre pés travados e com funil embaixo.</p></div>
+<details class="campos"><summary>Campos e valores padrão</summary><table><thead><tr><th scope="col">Campo</th><th scope="col">Padrão</th></tr></thead><tbody>
+<tr><th scope="row">Raio</th><td>2 m</td></tr>
+<tr><th scope="row">Altura dos pés<small>Altura onde começa o corpo do silo</small></th><td>2,8 m</td></tr>
+<tr><th scope="row">Altura do corpo</th><td>5,2 m</td></tr>
+<tr><th scope="row">Altura do telhado</th><td>1,1 m</td></tr>
+<tr><th scope="row">Quantidade</th><td>1</td></tr>
+<tr><th scope="row">Vão entre os silos</th><td>2 m</td></tr>
+<tr><th scope="row">Pés</th><td>10</td></tr>
+<tr><th scope="row">Nervuras do telhado</th><td>20</td></tr>
+<tr><th scope="row">Respiros</th><td>4</td></tr>
+<tr><th scope="row">Gaiola na escada</th><td>ligado</td></tr>
+<tr><th scope="row">Posição da escada</th><td>−20°</td></tr>
+<tr><th scope="row">Tamanho da textura<small>Metros que a textura cobre antes de repetir</small></th><td>1,5 m</td></tr>
+</tbody></table></details>
+</article>
+<article class="peca" id="silo_torre">
+<img src="/structure-builder/silo_torre.jpg" width="720" height="480" loading="lazy" alt="Silo na torre no Blender">
+<div><h3>Silo na torre</h3><p>Silo com funil em cima de uma torre de vigas, com passarela e escada.</p></div>
+<details class="campos"><summary>Campos e valores padrão</summary><table><thead><tr><th scope="col">Campo</th><th scope="col">Padrão</th></tr></thead><tbody>
+<tr><th scope="row">Raio</th><td>2 m</td></tr>
+<tr><th scope="row">Altura do corpo<small>Parte redonda do silo</small></th><td>3,2 m</td></tr>
+<tr><th scope="row">Altura do telhado</th><td>1,2 m</td></tr>
+<tr><th scope="row">Altura do funil</th><td>1,2 m</td></tr>
+<tr><th scope="row">Altura da passarela</th><td>4 m</td></tr>
+<tr><th scope="row">Da passarela ao silo</th><td>1,8 m</td></tr>
+<tr><th scope="row">Folga da torre<small>Quanto a torre passa do silo em cada lado</small></th><td>0,2 m</td></tr>
+<tr><th scope="row">Grossura das colunas</th><td>0,18 m</td></tr>
+<tr><th scope="row">Grossura das vigas</th><td>0,14 m</td></tr>
+<tr><th scope="row">Quantidade</th><td>1</td></tr>
+<tr><th scope="row">Vão entre as torres</th><td>2,5 m</td></tr>
+<tr><th scope="row">Montantes<small>Barras em pé na parede</small></th><td>12</td></tr>
+<tr><th scope="row">Nervuras do telhado</th><td>24</td></tr>
+<tr><th scope="row">Respiros</th><td>4</td></tr>
+<tr><th scope="row">Passarela e escada</th><td>ligado</td></tr>
+<tr><th scope="row">Gaiola na escada</th><td>ligado</td></tr>
+<tr><th scope="row">Tamanho da textura<small>Metros que a textura cobre antes de repetir</small></th><td>1,5 m</td></tr>
+</tbody></table></details>
+</article>
+<article class="peca" id="elevador">
+<img src="/structure-builder/elevador.jpg" width="720" height="480" loading="lazy" alt="Elevador no Blender">
+<div><h3>Elevador</h3><p>Elevador de grãos. Ligue Elevador duplo para criar dois, um ao lado do outro.</p></div>
+<details class="campos"><summary>Campos e valores padrão</summary><table><thead><tr><th scope="col">Campo</th><th scope="col">Padrão</th></tr></thead><tbody>
+<tr><th scope="row">Altura<small>Altura até os cabeçotes</small></th><td>15 m</td></tr>
+<tr><th scope="row">Largura do duto</th><td>0,4 m</td></tr>
+<tr><th scope="row">Distância entre dutos</th><td>0,75 m</td></tr>
+<tr><th scope="row">Largura do cabeçote</th><td>0,62 m</td></tr>
+<tr><th scope="row">Distância das emendas</th><td>1,8 m</td></tr>
+<tr><th scope="row">Elevador duplo</th><td>desligado</td></tr>
+<tr><th scope="row">Distância do segundo<small>Só vale no elevador duplo</small></th><td>0,9 m</td></tr>
+<tr><th scope="row">Gaiola na escada</th><td>ligado</td></tr>
+<tr><th scope="row">Começo da gaiola</th><td>2,2 m</td></tr>
+<tr><th scope="row">Grossura do guarda-corpo</th><td>0,045 m</td></tr>
+<tr><th scope="row">Tamanho da textura<small>Metros que a textura cobre antes de repetir</small></th><td>1 m</td></tr>
+</tbody></table></details>
+</article>
+<article class="peca" id="secador">
+<img src="/structure-builder/secador.jpg" width="720" height="480" loading="lazy" alt="Secador no Blender">
+<div><h3>Secador</h3><p>Torre de secagem. A fornalha e a chaminé são opcionais.</p></div>
+<details class="campos"><summary>Campos e valores padrão</summary><table><thead><tr><th scope="col">Campo</th><th scope="col">Padrão</th></tr></thead><tbody>
+<tr><th scope="row">Fornalha e chaminé</th><td>ligado</td></tr>
+<tr><th scope="row">Altura da chaminé</th><td>12,5 m</td></tr>
+<tr><th scope="row">Gaiola na escada</th><td>ligado</td></tr>
+<tr><th scope="row">Tamanho da textura<small>Metros que a textura cobre antes de repetir</small></th><td>1,5 m</td></tr>
+</tbody></table></details>
+</article>
+<article class="peca" id="peneira_ciclone">
+<img src="/structure-builder/peneira_ciclone.jpg" width="720" height="480" loading="lazy" alt="Peneira com ciclone no Blender">
+<div><h3>Peneira com ciclone</h3><p>Peneira em dois pisos, ligada por um tubo ao ciclone.</p></div>
+<details class="campos"><summary>Campos e valores padrão</summary><table><thead><tr><th scope="col">Campo</th><th scope="col">Padrão</th></tr></thead><tbody>
+<tr><th scope="row">Altura dos pés<small>Altura do primeiro piso</small></th><td>1,9 m</td></tr>
+<tr><th scope="row">Escadas</th><td>ligado</td></tr>
+<tr><th scope="row">Base de concreto</th><td>ligado</td></tr>
+<tr><th scope="row">Ciclone</th><td>ligado</td></tr>
+<tr><th scope="row">Distância do ciclone<small>Do meio da peneira até o meio do ciclone</small></th><td>5,4 m</td></tr>
+<tr><th scope="row">Tamanho da textura<small>Metros que a textura cobre antes de repetir</small></th><td>1 m</td></tr>
+</tbody></table></details>
+</article>
+<article class="peca" id="peneira">
+<img src="/structure-builder/peneira.jpg" width="720" height="480" loading="lazy" alt="Peneira grande no Blender">
+<div><h3>Peneira grande</h3><p>Máquina de limpeza com dois pisos, janelas e dutos.</p></div>
+<details class="campos"><summary>Campos e valores padrão</summary><table><thead><tr><th scope="col">Campo</th><th scope="col">Padrão</th></tr></thead><tbody>
+<tr><th scope="row">Altura dos pés<small>Altura do primeiro piso</small></th><td>2,4 m</td></tr>
+<tr><th scope="row">Janelas por porta</th><td>3</td></tr>
+<tr><th scope="row">Tubulação e ventilador</th><td>ligado</td></tr>
+<tr><th scope="row">Escadas</th><td>desligado</td></tr>
+<tr><th scope="row">Tamanho da textura<small>Metros que a textura cobre antes de repetir</small></th><td>1 m</td></tr>
+</tbody></table></details>
+</article>
+<article class="peca" id="armazem">
+<img src="/structure-builder/armazem.jpg" width="720" height="480" loading="lazy" alt="Armazém no Blender">
+<div><h3>Armazém</h3><p>Galpão de grãos com telhado reto ou em arco. Desligue Com interior se ele só vai aparecer por fora, porque o modelo fica mais leve.</p></div>
+<details class="campos"><summary>Campos e valores padrão</summary><table><thead><tr><th scope="col">Campo</th><th scope="col">Padrão</th></tr></thead><tbody>
+<tr><th scope="row">Largura</th><td>24 m</td></tr>
+<tr><th scope="row">Vãos<small>Quantos espaços entre pilares no comprimento</small></th><td>12</td></tr>
+<tr><th scope="row">Distância entre pilares</th><td>5 m</td></tr>
+<tr><th scope="row">Altura da parede</th><td>4 m</td></tr>
+<tr><th scope="row">Altura do telhado<small>Do topo da parede até a cumeeira</small></th><td>8,5 m</td></tr>
+<tr><th scope="row">Beiral</th><td>0,9 m</td></tr>
+<tr><th scope="row">Telhado em arco</th><td>desligado</td></tr>
+<tr><th scope="row">Com interior</th><td>ligado</td></tr>
+<tr><th scope="row">Esteira<small>Leva o grão do elevador para dentro do armazém</small></th><td>ligado</td></tr>
+<tr><th scope="row">Comprimento da esteira<small>Parte que fica para fora, até o elevador</small></th><td>14 m</td></tr>
+<tr><th scope="row">Ventiladores</th><td>ligado</td></tr>
+<tr><th scope="row">Portões do lado</th><td>ligado</td></tr>
+<tr><th scope="row">Lanternim<small>Saída de ar em cima do telhado</small></th><td>ligado</td></tr>
+<tr><th scope="row">Tamanho da textura<small>Metros que a textura cobre antes de repetir</small></th><td>1 m</td></tr>
+</tbody></table></details>
+</article>
+</section>
+
+<section id="texturas">
+<span class="rotulo">Ajuda</span>
+<h2>Texturas e exportação</h2>
+<p>Os add-ons não criam materiais, por isso tudo aparece cinza. Crie o seu material e aplique em cada peça.</p>
+<p>O telhado do Ian Modding Tool e todas as peças do Structure Builder já vêm com UV. Para a textura ficar maior ou menor, mude <strong>Tamanho da textura</strong> antes de criar.</p>
+<p>A espessura do telhado vem do modificador Solidify. Aplique o modificador antes de exportar.</p>
+</section>
+
+<section id="problemas">
+<h2>Problemas comuns</h2>
+<div class="faq">
+<details><summary>“Selecione as tesouras antes de criar as terças” (ou o telhado)</summary><p>As terças e o telhado se apoiam nas tesouras. Selecione todas elas e clique de novo.</p></details>
+<details><summary>“As tesouras precisam ter largura no eixo X”</summary><p>As tesouras foram giradas ou a seleção tem outra peça. Elas precisam atravessar o eixo X e ficar em fila no eixo Y. Monte o galpão assim e gire tudo no final.</p></details>
+<details><summary>“Selecione os destinos e, por último, a saída”</summary><p>Faltou selecionar algum ponto dos canos. São pelo menos dois: um destino e a saída.</p></details>
+<details><summary>“A saída e os destinos estão no mesmo lugar”</summary><p>Os Empties estão um em cima do outro. Afaste os pontos e crie de novo.</p></details>
+<details><summary>Os canos saíram do lugar errado</summary><p>O add-on usa como saída o último ponto selecionado. Desfaça com <kbd>Ctrl</kbd> + <kbd>Z</kbd> e selecione de novo, com a saída por último.</p></details>
+<details><summary>Tem faces viradas ou falhas na malha</summary><p>Pode acontecer, dependendo das medidas. Entre no modo de edição, selecione tudo com <kbd>A</kbd> e aperte <kbd>Shift</kbd> + <kbd>N</kbd>.</p></details>
+<details><summary>A aba do add-on não aparece</summary><p>Aperte <kbd>N</kbd> com o mouse em cima da viewport 3D. Se a aba não estiver lá, confira se o add-on está marcado em <code>Edit › Preferences › Add-ons</code>.</p></details>
+</div>
+</section>
+
+<section id="contato">
+<h2>Licença e contato</h2>
+<p>Os dois add-ons são de código aberto, com licença GPL 3.0 ou posterior. Os modelos que você cria são seus, inclusive para trabalho comercial.</p>
+<p>Não achou a resposta? Pergunte no <a href="https://discord.com/invite/6YZZzh5cJq" target="_blank" rel="noopener">Discord</a> ou <a href="https://github.com/ianmodding/ian-modding-tool/issues" target="_blank" rel="noopener">abra um aviso no GitHub</a> com a mensagem de erro e a sua versão do Blender.</p>
+</section>
+</div>
+</main>
+
+
+<footer>
+  <div class="wrap">
+    <div class="pe">
+      <div>
+        <a class="marca" href="#topo"><i class="logo"></i>Ian Modding</a>
+        <p>Ferramentas gratuitas para quem modela galpões e estruturas de fazenda no Blender.</p>
+        <div class="selos"><span class="cheio">Grátis</span><span>Blender 3.0+</span><span>v1.8.0</span></div>
+      </div>
+      <nav aria-label="Site">
+        <h3 class="rotulo">Site</h3>
+        <ul>
+          <li><a href="/#recursos">Recursos</a></li>
+          <li><a href="/#instalar">Como instalar</a></li>
+          <li><a href="/#baixar">Download</a></li>
+          <li><a href="/#duvidas">Dúvidas</a></li>
+          <li><a href="/docs/">Documentação</a></li>
+          <li><a href="/structure-builder/">Structure Builder</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Projeto">
+        <h3 class="rotulo">Projeto</h3>
+        <ul>
+          <li><a href="https://github.com/ianmodding/ian-modding-tool" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>GitHub</a></li>
+          <li><a href="https://github.com/ianmodding/ian-modding-tool/releases" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 21h16"/></svg>Versões</a></li>
+          <li><a href="https://github.com/ianmodding/ian-modding-tool/issues" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>Reportar problema</a></li>
+          <li><a href="https://github.com/ianmodding/ian-modding-tool/blob/main/LICENSE" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7"/></svg>Licença</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Comunidade">
+        <h3 class="rotulo">Comunidade</h3>
+        <ul>
+          <li><a href="/#apoiar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg>Apoiar o projeto</a></li>
+          <li><a href="https://www.youtube.com/@ianmodding" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="4"/><path d="m10 9.5 4 2.5-4 2.5z"/></svg>YouTube</a></li>
+          <li><a href="https://discord.com/invite/6YZZzh5cJq" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H11l-4 3v-3H4z"/></svg>Discord</a></li>
+          <li><a href="https://ianmodding.vercel.app/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>Portfólio</a></li>
+        </ul>
+      </nav>
+    </div>
+    <svg class="nome" viewBox="0 0 1000 130" aria-hidden="true"><defs><linearGradient id="some" x1="0" y1="0" x2="0" y2="130" gradientUnits="userSpaceOnUse"><stop stop-color="var(--acento)" stop-opacity=".75"/><stop offset="1" stop-color="var(--acento)" stop-opacity=".05"/></linearGradient></defs><text x="4" y="118" textLength="992" lengthAdjust="spacing">IAN MODDING</text></svg>
+    <div class="fim">
+      <p>© 2026 Ian Modding. Projeto independente, sem ligação com a Blender Foundation. Blender é marca registrada dos seus donos.</p>
+      <a class="subir" href="#topo">Voltar ao topo<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m0 0-6 6m6-6 6 6"/></svg></a>
+    </div>
+  </div>
+</footer>
+<script>
+// marca no índice a parte que está na tela
+const links = [...document.querySelectorAll('.indice a')];
+const partes = links.map(a => document.querySelector(a.hash));
+function marcar() {
+  let i = partes.findLastIndex(p => p.getBoundingClientRect().top < 170);
+  if (innerHeight + scrollY >= document.body.scrollHeight - 4) i = links.length - 1;
+  i = Math.max(i, 0);
+  if (links[i].hasAttribute('aria-current')) return;
+  links[i].closest('nav').scrollLeft = links[i].offsetLeft - 24;
+  links.forEach((a, n) => n === i ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+}
+addEventListener('scroll', marcar, { passive: true });
+marcar();
+</script>
+</body>
+</html>
