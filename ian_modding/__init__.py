@@ -1,12 +1,16 @@
 bl_info = {
     "name": "Ian Modding Tool",
     "author": "Ian Modding",
-    "version": (1, 5, 1),
+    "version": (1, 6, 0),
     "blender": (3, 0, 0),
     "location": "Visualização 3D > Barra lateral (N) > Ian Modding",
     "description": "Cria tesouras, terças, telhado e pilares com medidas ajustáveis e corrige as faces atravessadas",
+    "doc_url": "https://scriptingblender.vercel.app/",
+    "tracker_url": "https://scriptingblender.vercel.app/",
     "category": "Add Mesh",
 }
+
+SITE_URL = "https://scriptingblender.vercel.app/"
 
 import bpy
 import bmesh
@@ -921,6 +925,25 @@ class IM_PT_corrigir(Panel):
         linha.operator("im.corrigir_faces", icon='MOD_BOOLEAN')
 
 
+class IM_PT_sobre(Panel):
+    bl_label = "Site e apoio"
+    bl_idname = "IM_PT_sobre"
+    bl_space_type = 'VIEW_3D'
+    bl_region_type = 'UI'
+    bl_category = "Ian Modding"
+    bl_options = {'DEFAULT_CLOSED'}
+
+    def draw_header(self, context):
+        self.layout.label(text="", icon='URL')
+
+    def draw(self, context):
+        v = bl_info["version"]
+        col = self.layout.column(align=True)
+        col.label(text="Ian Modding Tool v%d.%d.%d" % v)
+        col.operator("wm.url_open", text="Site e downloads", icon='URL').url = SITE_URL
+        col.operator("wm.url_open", text="Apoiar o projeto", icon='FUND').url = SITE_URL + "#apoiar"
+
+
 # ---------------------------------------------------------------------------
 
 classes = (
@@ -949,6 +972,7 @@ classes = (
     IM_PT_pilar_quantidade,
     IM_PT_pilar_criar,
     IM_PT_corrigir,
+    IM_PT_sobre,
 )
 
 
