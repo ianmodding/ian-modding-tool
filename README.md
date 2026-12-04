@@ -64,11 +64,13 @@ Estruturas criadas com o add-on e renderizadas no Blender. As cores foram aplica
 | <img src="assets/exemplo-01.jpg" alt="Galpão completo com telhado"> | <img src="assets/exemplo-02.jpg" alt="Estrutura do galpão sem o telhado"> |
 | <img src="assets/exemplo-03.jpg" alt="Tesouras vistas de dentro do galpão"> | <img src="assets/exemplo-04.jpg" alt="Encontro das tesouras com os pilares"> |
 
-## Nos planos
+## Ian Fazenda
 
-- Silos, elevadores e secadores
-- Galpão com tesouras em arco
-- Esteiras e tubulações
+Outro add-on gratuito deste repositório. Ele cria silos, elevador, secador, canos e galpão em arco, com UV e sem materiais.
+
+[![Dois silos criados com o Ian Fazenda](site/fazenda/silo.jpg)](https://scriptingblender.vercel.app/fazenda/)
+
+Baixe o `Addon.Ian.Fazenda.zip` na página de [Releases](https://github.com/ianmodding/ian-modding-tool/releases) e instale do mesmo jeito. O painel fica na aba **Ian Fazenda**.
 
 ## Ajuda e apoio
 

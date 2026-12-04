@@ -1,3 +1,5 @@
+import './tema.js';
+
 const $ = (id) => document.getElementById(id);
 const painel = $('painel');
 const num = (v) => v.toLocaleString('pt-BR');
@@ -178,16 +180,3 @@ $('copiar').addEventListener('click', async () => {
     aviso('Chave selecionada. Copie com Ctrl+C.');
   }
 });
-
-const raiz = document.documentElement;
-function rotularTema() {
-  const claro = raiz.dataset.theme === 'light';
-  $('tema').setAttribute('aria-label', `Mudar para o tema ${claro ? 'escuro' : 'claro'}`);
-  document.querySelector('meta[name=theme-color]').content = claro ? '#f6f7f1' : '#0b0c0a';
-}
-$('tema').addEventListener('click', () => {
-  raiz.dataset.theme = raiz.dataset.theme === 'light' ? 'dark' : 'light';
-  try { localStorage.setItem('tema', raiz.dataset.theme); } catch {}
-  rotularTema();
-});
-rotularTema();
