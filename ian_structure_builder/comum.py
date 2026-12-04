@@ -45,6 +45,16 @@ def loc(a, r, t, z):
                    r * math.sin(a) + t * math.cos(a), z))
 
 
+def ret(x1, x2, y1, y2, z):
+    return [(x1, y1, z), (x2, y1, z), (x2, y2, z), (x1, y2, z)]
+
+
+def curva(a, b, c, n=8):
+    """Pontos de uma curva que sai de a, puxa para b e chega em c."""
+    a, b, c = Vector(a), Vector(b), Vector(c)
+    return [a.lerp(b, i / n).lerp(b.lerp(c, i / n), i / n) for i in range(n + 1)]
+
+
 class Pecas(dict):
     """Cada peça é um nome com seus (vértices, faces) e vira um objeto."""
 
@@ -80,6 +90,40 @@ class Pecas(dict):
         v = d.cross(u).normalized() * e / 2
         self.solido(nome, [a+u+v, a-u+v, a-u-v, a+u-v],
                           [b+u+v, b-u+v, b-u-v, b+u-v])
+
+    def perfil_y(self, nome, pontos, y1, y2):
+        """Desenho visto de frente (x, z), esticado de y1 até y2."""
+        self.solido(nome, [(x, y1, z) for x, z in pontos],
+                          [(x, y2, z) for x, z in pontos])
+
+    def cano(self, nome, pontos, raio, lados=16, corte=0):
+        """Cano que segue os pontos. raio é um número ou uma lista, um por ponto.
+
+        corte deixa a ponta final chanfrada."""
+        pts = [Vector(p) for p in pontos]
+        raios = raio if isinstance(raio, list) else [raio] * len(pts)
+        verts, faces = self.setdefault(nome, ([], []))
+        n = len(verts)
+        u = None
+        for k, p in enumerate(pts):
+            d = (pts[min(k + 1, len(pts) - 1)] - pts[max(k - 1, 0)]).normalized()
+            if u is None:
+                u = Vector((0, 0, 1)) if abs(d.z) < 0.9 else Vector((0, 1, 0))
+            u = (u - d * u.dot(d)).normalized()
+            v = d.cross(u)
+            chanfro = corte if k == len(pts) - 1 else 0
+            for i in range(lados):
+                g = 2 * math.pi * i / lados
+                q = (u * math.cos(g) + v * math.sin(g)) * raios[k]
+                verts.append(p + q + d * q.z * chanfro)
+        for k in range(len(pts) - 1):
+            a = n + k * lados
+            for i in range(lados):
+                j = (i + 1) % lados
+                faces.append((a + i, a + j, a + lados + j, a + lados + i))
+        fim = len(verts) - lados
+        faces.append(tuple(n + i for i in reversed(range(lados))))
+        faces.append(tuple(fim + i for i in range(lados)))
 
     def circulo(self, r, z, lados=None):
         lados = lados or self.lados
