@@ -247,7 +247,6 @@ def montar(context, med):
                 faixa("Vigas", (s * y - 0.04, s * y + 0.04), 0, -0.14, -C + 0.18, C - 0.18)
 
     # ---------- ESTEIRA ----------
-    bica = None
     if med.esteira:
         L = 0.7                                       # metade da largura
         zt = alto(L) - 0.42 * math.hypot(1, T / M) - 0.45      # em cima da treliça
@@ -294,8 +293,6 @@ def montar(context, med):
         caixa("Bica", ini + 0.26, ini + 1.54, -0.64, 0.64, zt + 0.35, zt + 0.41)
         caixa("Escuro", ini + 0.36, ini + 1.44, -0.54, 0.54, zt + 0.41, zt + 0.415)
 
-        bica = (ini + 0.9, 0, zt + 0.35)
-
         # passarela do lado
         px, pl = -C - 0.6, -L - 0.75
         caixa("Passarela", ini, px, pl, -L - 0.05, zb - 0.05, zb)
@@ -334,7 +331,7 @@ def montar(context, med):
                 for y in (-L, L):
                     barra("Trelica", (x, y, zt), (x, y, alto(L) - 0.3), 0.06)
 
-    objetos = pecas.criar("Armazem", "Armazem_", med.tam_textura, bica)
+    objetos = pecas.criar("Armazem", "Armazem_", med.tam_textura)
     if med.arco:
         for obj in objetos:
             if obj.name.startswith("Armazem_Telhado"):

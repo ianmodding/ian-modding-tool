@@ -10,11 +10,7 @@ from .comum import Pecas, metros, numero, textura
 
 NOME = "Canos"
 ICONE = 'CURVE_PATH'
-AJUDA = ("Selecione os silos e o elevador,", "ou Empties, com a saída por último")
-
-# Estruturas do add-on. Sem ponto de cano guardado, precisam de um Empty.
-PREFIXOS = ("Silo_", "Pulmao_", "SiloTorre_", "Elevador_", "Secador_",
-            "PeneiraC_", "Peneira_", "Armazem_")
+AJUDA = ("Selecione os destinos", "e, por último, a saída")
 
 
 class SB_CanosMedidas(PropertyGroup):
@@ -40,43 +36,12 @@ GRUPOS = (
 )
 
 
-def pontos(obj, chave):
-    """Pontos de cano guardados na estrutura, já na posição dela na cena."""
-    v = obj.get(chave, ())
-    return [obj.matrix_world @ Vector(v[i:i + 3]) for i in range(0, len(v), 3)]
-
-
-def lugar(obj):
-    if obj.type == 'MESH' and obj.name.startswith(PREFIXOS):
-        raise ValueError("Marque o ponto com um Empty em " + obj.name)
-    return obj.matrix_world.translation.copy()
-
-
-def ligacoes(context, bocal):
-    """Saídas e destinos, pelo que está selecionado."""
-    selecionados = context.selected_objects
-    origem = context.active_object
-    if origem not in selecionados or "cano_chegada" in origem:
-        # com um elevador na seleção, a ordem dos cliques não importa
-        origem = next((o for o in selecionados if "cano_saidas" in o), None)
-    if origem is None:
-        raise ValueError("Selecione os silos e o elevador")
-
-    saidas = [p + Vector((0, 0, 0.1 - bocal)) for p in pontos(origem, "cano_saidas")]
-    destinos = []
-    for o in selecionados:
-        if o == origem or "cano_saidas" in o:
-            continue
-        for p in pontos(o, "cano_chegada") or [lugar(o)]:
-            if all((p - d).length > 0.01 for d in destinos):    # peças do mesmo silo
-                destinos.append(p)
-    if not destinos:
-        raise ValueError("Selecione também para onde os canos vão")
-    return saidas or [lugar(origem)], destinos
-
-
 def montar(context, med):
-    saidas, destinos = ligacoes(context, med.bocal_saida)
+    origem = context.active_object
+    selecionados = context.selected_objects
+    destinos = [o for o in selecionados if o != origem]
+    if origem not in selecionados or not destinos:
+        raise ValueError("Selecione os destinos e, por último, a saída")
 
     pecas = Pecas()
 
@@ -117,18 +82,16 @@ def montar(context, med):
     def flange(p, d, raio=med.raio_cano * 1.28, grossura=0.07):
         cilindro("Flanges", p - d * grossura / 2, p + d * grossura / 2, raio)
 
-    # cada destino usa a saída mais perto
-    ligados = [(min(saidas, key=lambda s: (s - d).length), d) for d in destinos]
+    saida = origem.matrix_world.translation.copy()
 
     # bocal em pé na saída
     if med.bocal_saida > 0:
-        for saida in saidas:
-            if any(s is saida for s, _ in ligados):
-                cima = saida + Vector((0, 0, med.bocal_saida))
-                cilindro("Canos", saida - Vector((0, 0, 0.25)), cima, med.raio_cano * 1.1)
-                flange(saida - Vector((0, 0, 0.2)), Vector((0, 0, 1)))
+        cima = saida + Vector((0, 0, med.bocal_saida))
+        cilindro("Canos", saida - Vector((0, 0, 0.25)), cima, med.raio_cano * 1.1)
+        flange(saida - Vector((0, 0, 0.2)), Vector((0, 0, 1)))
 
-    for saida, fim_real in ligados:
+    for destino in destinos:
+        fim_real = destino.matrix_world.translation.copy()
         fim = fim_real + Vector((0, 0, med.bocal_entrada))
         comp = (fim - saida).length
         if comp < 0.1:

@@ -230,5 +230,4 @@ def montar(context, med):
         solido("Corpo", ret(x - 0.12, x + 0.12, -0.12, 0.12, Z1 - 0.75),
                         ret(x - 0.35, x + 0.35, -0.5, 0.5, Z1 - 0.06))
 
-    return pecas.criar("Peneira", "Peneira_", med.tam_textura,
-                       (3.62, 0.15, Z2 + 3.7))
+    return pecas.criar("Peneira", "Peneira_", med.tam_textura)

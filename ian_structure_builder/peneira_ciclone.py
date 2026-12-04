@@ -254,5 +254,4 @@ def montar(context, med):
         cano("Tubos", curva(b - d * 0.05, b + d * 0.35, (cx - 0.95, yi, zi)), 0.25, 20)
         cano("Chapas", [b - d * 0.2, b - d * 0.04], 0.26, 20)
 
-    return pecas.criar("Peneira_Ciclone", "PeneiraC_", med.tam_textura,
-                       (1.02, 0, Z2 + 2.2))
+    return pecas.criar("Peneira_Ciclone", "PeneiraC_", med.tam_textura)
