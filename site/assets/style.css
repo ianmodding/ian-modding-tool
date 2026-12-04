@@ -123,6 +123,7 @@ figcaption{text-align:center;margin-top:10px;font-size:14px;color:var(--suave)}
 .estruturas article>:not(img){margin-inline:22px}
 .estruturas img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;margin-bottom:20px}
 .estruturas .chips{margin-top:auto;padding-top:16px}
+.tutorial{display:block;width:min(900px,100%);height:auto;margin-inline:auto;border:1px solid var(--linha);border-radius:var(--raio);background:var(--preto)}
 .foto img{display:block;width:100%;height:auto;border:1px solid var(--linha);border-radius:var(--raio)}
 
 .passos{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:p}
