@@ -130,6 +130,9 @@ figcaption{text-align:center;margin-top:10px;font-size:14px;color:var(--suave)}
 .passos li::before{content:counter(p);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--verde);color:var(--preto);font:700 17px "Space Grotesk",sans-serif;margin-bottom:18px}
 .passos b{color:var(--fg);font-weight:600}
 .passos code{overflow-wrap:anywhere}
+.aviso{display:flex;gap:18px;align-items:flex-start;margin-top:16px}
+.aviso svg{width:28px;height:28px;flex:none;fill:none;stroke:var(--acento);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.aviso p{max-width:80ch}
 kbd{display:inline-block;min-width:26px;padding-inline:6px;text-align:center;border:1px solid var(--borda);border-radius:6px;background:var(--bg);color:var(--fg);font:600 14px/24px Inter,sans-serif}
 .baixar{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:center;justify-content:space-between;padding:36px;border-radius:18px;background:var(--verde);color:var(--preto)}
 .baixar p{margin-top:10px;font-size:17px;max-width:54ch}
