@@ -4,10 +4,10 @@
 bl_info = {
     "name": "Ian Modding Tool",
     "author": "Ian Modding",
-    "version": (1, 7, 0),
+    "version": (1, 8, 0),
     "blender": (3, 0, 0),
-    "location": "Visualização 3D > Barra lateral (N) > Ian Modding",
-    "description": "Cria tesouras, terças, telhado e pilares com medidas ajustáveis e corrige as faces atravessadas",
+    "location": "Visualização 3D > Barra lateral (N) > Ian Modding Tool",
+    "description": "Cria tesouras, terças, telhado, pilares e galpão em arco com medidas ajustáveis e corrige as faces atravessadas",
     "doc_url": "https://scriptingblender.vercel.app/",
     "tracker_url": "https://scriptingblender.vercel.app/",
     "category": "Add Mesh",
@@ -26,6 +26,8 @@ from bpy.props import (BoolProperty, FloatProperty, IntProperty,
                        PointerProperty)
 from bpy.types import Operator, Panel, PropertyGroup
 from mathutils import Vector
+
+from . import arco
 
 try:
     from . import atualizacao
@@ -649,7 +651,7 @@ class IM_PT_tesouras(Panel):
     bl_idname = "IM_PT_tesouras"
     bl_space_type = 'VIEW_3D'
     bl_region_type = 'UI'
-    bl_category = "Ian Modding"
+    bl_category = "Ian Modding Tool"
 
     def draw_header(self, context):
         self.layout.label(text="", icon='MOD_LATTICE')
@@ -666,7 +668,7 @@ class IM_PT_galpao(Panel):
     bl_idname = "IM_PT_galpao"
     bl_space_type = 'VIEW_3D'
     bl_region_type = 'UI'
-    bl_category = "Ian Modding"
+    bl_category = "Ian Modding Tool"
     bl_parent_id = "IM_PT_tesouras"
 
     def draw_header(self, context):
@@ -684,7 +686,7 @@ class IM_PT_trelica(Panel):
     bl_idname = "IM_PT_trelica"
     bl_space_type = 'VIEW_3D'
     bl_region_type = 'UI'
-    bl_category = "Ian Modding"
+    bl_category = "Ian Modding Tool"
     bl_parent_id = "IM_PT_tesouras"
 
     def draw_header(self, context):
@@ -705,7 +707,7 @@ class IM_PT_repeticao(Panel):
     bl_idname = "IM_PT_repeticao"
     bl_space_type = 'VIEW_3D'
     bl_region_type = 'UI'
-    bl_category = "Ian Modding"
+    bl_category = "Ian Modding Tool"
     bl_parent_id = "IM_PT_tesouras"
 
     def draw_header(self, context):
@@ -724,7 +726,7 @@ class IM_PT_criar(Panel):
     bl_idname = "IM_PT_criar"
     bl_space_type = 'VIEW_3D'
     bl_region_type = 'UI'
-    bl_category = "Ian Modding"
+    bl_category = "Ian Modding Tool"
     bl_parent_id = "IM_PT_tesouras"
     bl_options = {'HIDE_HEADER'}
 
@@ -739,7 +741,7 @@ class IM_PT_tercas(Panel):
     bl_idname = "IM_PT_tercas"
     bl_space_type = 'VIEW_3D'
     bl_region_type = 'UI'
-    bl_category = "Ian Modding"
+    bl_category = "Ian Modding Tool"
 
     def draw_header(self, context):
         self.layout.label(text="", icon='ALIGN_JUSTIFY')
@@ -757,7 +759,7 @@ class IM_PT_terca_medidas(Panel):
     bl_idname = "IM_PT_terca_medidas"
     bl_space_type = 'VIEW_3D'
     bl_region_type = 'UI'
-    bl_category = "Ian Modding"
+    bl_category = "Ian Modding Tool"
     bl_parent_id = "IM_PT_tercas"
 
     def draw_header(self, context):
@@ -784,7 +786,7 @@ class IM_PT_terca_criar(Panel):
     bl_idname = "IM_PT_terca_criar"
     bl_space_type = 'VIEW_3D'
     bl_region_type = 'UI'
-    bl_category = "Ian Modding"
+    bl_category = "Ian Modding Tool"
     bl_parent_id = "IM_PT_tercas"
     bl_options = {'HIDE_HEADER'}
 
@@ -799,7 +801,7 @@ class IM_PT_telhado(Panel):
     bl_idname = "IM_PT_telhado"
     bl_space_type = 'VIEW_3D'
     bl_region_type = 'UI'
-    bl_category = "Ian Modding"
+    bl_category = "Ian Modding Tool"
 
     def draw_header(self, context):
         self.layout.label(text="", icon='HOME')
@@ -815,7 +817,7 @@ class IM_PT_telhado_medidas(Panel):
     bl_idname = "IM_PT_telhado_medidas"
     bl_space_type = 'VIEW_3D'
     bl_region_type = 'UI'
-    bl_category = "Ian Modding"
+    bl_category = "Ian Modding Tool"
     bl_parent_id = "IM_PT_telhado"
 
     def draw_header(self, context):
@@ -839,7 +841,7 @@ class IM_PT_telhado_criar(Panel):
     bl_idname = "IM_PT_telhado_criar"
     bl_space_type = 'VIEW_3D'
     bl_region_type = 'UI'
-    bl_category = "Ian Modding"
+    bl_category = "Ian Modding Tool"
     bl_parent_id = "IM_PT_telhado"
     bl_options = {'HIDE_HEADER'}
 
@@ -854,7 +856,7 @@ class IM_PT_pilares(Panel):
     bl_idname = "IM_PT_pilares"
     bl_space_type = 'VIEW_3D'
     bl_region_type = 'UI'
-    bl_category = "Ian Modding"
+    bl_category = "Ian Modding Tool"
 
     def draw_header(self, context):
         self.layout.label(text="", icon='MESH_CYLINDER')
@@ -871,7 +873,7 @@ class IM_PT_pilar_medidas(Panel):
     bl_idname = "IM_PT_pilar_medidas"
     bl_space_type = 'VIEW_3D'
     bl_region_type = 'UI'
-    bl_category = "Ian Modding"
+    bl_category = "Ian Modding Tool"
     bl_parent_id = "IM_PT_pilares"
 
     def draw_header(self, context):
@@ -892,7 +894,7 @@ class IM_PT_pilar_quantidade(Panel):
     bl_idname = "IM_PT_pilar_quantidade"
     bl_space_type = 'VIEW_3D'
     bl_region_type = 'UI'
-    bl_category = "Ian Modding"
+    bl_category = "Ian Modding Tool"
     bl_parent_id = "IM_PT_pilares"
 
     def draw_header(self, context):
@@ -911,7 +913,7 @@ class IM_PT_pilar_criar(Panel):
     bl_idname = "IM_PT_pilar_criar"
     bl_space_type = 'VIEW_3D'
     bl_region_type = 'UI'
-    bl_category = "Ian Modding"
+    bl_category = "Ian Modding Tool"
     bl_parent_id = "IM_PT_pilares"
     bl_options = {'HIDE_HEADER'}
 
@@ -926,7 +928,7 @@ class IM_PT_corrigir(Panel):
     bl_idname = "IM_PT_corrigir"
     bl_space_type = 'VIEW_3D'
     bl_region_type = 'UI'
-    bl_category = "Ian Modding"
+    bl_category = "Ian Modding Tool"
 
     def draw_header(self, context):
         self.layout.label(text="", icon='MODIFIER')
@@ -945,7 +947,7 @@ class IM_PT_sobre(Panel):
     bl_idname = "IM_PT_sobre"
     bl_space_type = 'VIEW_3D'
     bl_region_type = 'UI'
-    bl_category = "Ian Modding"
+    bl_category = "Ian Modding Tool"
     bl_options = {'DEFAULT_CLOSED'}
 
     def draw_header(self, context):
@@ -967,10 +969,12 @@ classes = (
     IM_TercaProps,
     IM_TelhadoProps,
     IM_PilarProps,
+    arco.IM_ArcoProps,
     IM_OT_criar_tesouras,
     IM_OT_criar_tercas,
     IM_OT_criar_telhado,
     IM_OT_criar_pilares,
+    arco.IM_OT_criar_arco,
     IM_OT_corrigir_faces,
     IM_PT_tesouras,
     IM_PT_galpao,
@@ -987,6 +991,7 @@ classes = (
     IM_PT_pilar_medidas,
     IM_PT_pilar_quantidade,
     IM_PT_pilar_criar,
+    arco.IM_PT_arco,
     IM_PT_corrigir,
     IM_PT_sobre,
 )
@@ -1004,9 +1009,11 @@ def register():
     bpy.types.Scene.im_tercas = PointerProperty(type=IM_TercaProps)
     bpy.types.Scene.im_telhado = PointerProperty(type=IM_TelhadoProps)
     bpy.types.Scene.im_pilares = PointerProperty(type=IM_PilarProps)
+    bpy.types.Scene.im_arco = PointerProperty(type=arco.IM_ArcoProps)
 
 
 def unregister():
+    del bpy.types.Scene.im_arco
     del bpy.types.Scene.im_pilares
     del bpy.types.Scene.im_telhado
     del bpy.types.Scene.im_tercas

@@ -11,7 +11,7 @@ NOME = "Silo com pés"
 ICONE = 'MESH_CONE'
 
 
-class FZ_SiloPesMedidas(PropertyGroup):
+class SB_SiloPesMedidas(PropertyGroup):
     raio: metros("Raio", 2.0, 1.5, 6.0)
     altura_pes: metros("Altura dos pés", 2.8, 1.5, 8.0, "Altura onde começa o corpo do silo")
     altura_corpo: metros("Altura do corpo", 5.2, 1.5, 15.0)

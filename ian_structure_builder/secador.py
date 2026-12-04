@@ -12,7 +12,7 @@ NOME = "Secador"
 ICONE = 'OUTLINER_OB_FORCE_FIELD'
 
 
-class FZ_SecadorMedidas(PropertyGroup):
+class SB_SecadorMedidas(PropertyGroup):
     fornalha: opcao("Fornalha e chaminé", True)
     altura_chamine: metros("Altura da chaminé", 12.5, 4.0, 25.0)
     gaiola: opcao("Gaiola na escada", True)

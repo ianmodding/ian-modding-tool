@@ -62,7 +62,7 @@ class IM_PT_atualizacao(Panel):
     bl_idname = "IM_PT_atualizacao"
     bl_space_type = 'VIEW_3D'
     bl_region_type = 'UI'
-    bl_category = "Ian Modding"
+    bl_category = "Ian Modding Tool"
 
     @classmethod
     def poll(cls, context):

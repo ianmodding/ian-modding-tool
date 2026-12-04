@@ -12,7 +12,7 @@ NOME = "Elevador"
 ICONE = 'SORT_DESC'
 
 
-class FZ_ElevadorMedidas(PropertyGroup):
+class SB_ElevadorMedidas(PropertyGroup):
     altura: metros("Altura", 15.0, 5.0, 40.0, "Altura até os cabeçotes")
     duto: metros("Largura do duto", 0.40, 0.05, 1.0)
     separacao: metros("Distância entre dutos", 0.75, 0.1, 2.0, "Do duto da frente até o de trás")

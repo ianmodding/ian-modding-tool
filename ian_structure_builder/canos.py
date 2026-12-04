@@ -13,7 +13,7 @@ ICONE = 'CURVE_PATH'
 AJUDA = ("Selecione os destinos", "e, por último, a saída")
 
 
-class FZ_CanosMedidas(PropertyGroup):
+class SB_CanosMedidas(PropertyGroup):
     raio_cano: metros("Raio do cano", 0.18, 0.01, 1.0)
     lados: numero("Lados do cano", 12, 3, 32)
     emenda: metros("Distância dos flanges", 3.0, 0.2, 10.0)

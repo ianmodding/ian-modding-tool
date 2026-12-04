@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ian Fazenda | Silos, elevador e secador no Blender</title>
-<meta name="description" content="Add-on gratuito para Blender que cria silos, elevador, secador, canos e galpão em arco com as medidas que você escolher.">
+<title>Ian Modding – Structure Builder | Silos, elevador e secador no Blender</title>
+<meta name="description" content="Add-on gratuito para Blender que cria silos, elevador, secador e canos com as medidas que você escolher.">
 <meta name="author" content="Ian Modding">
 <meta name="theme-color" content="#0b0c0a">
-<link rel="canonical" href="https://scriptingblender.vercel.app/fazenda/">
+<link rel="canonical" href="https://scriptingblender.vercel.app/structure-builder/">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -15,15 +15,15 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Ian Modding">
-<meta property="og:title" content="Ian Fazenda: silos, elevador e secador no Blender">
+<meta property="og:title" content="Ian Modding – Structure Builder: silos, elevador e secador no Blender">
 <meta property="og:description" content="Add-on gratuito. Escolha as medidas, clique em Criar e a estrutura aparece na cena.">
-<meta property="og:url" content="https://scriptingblender.vercel.app/fazenda/">
-<meta property="og:image" content="https://scriptingblender.vercel.app/fazenda/og.jpg">
+<meta property="og:url" content="https://scriptingblender.vercel.app/structure-builder/">
+<meta property="og:image" content="https://scriptingblender.vercel.app/structure-builder/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Ian Fazenda","applicationCategory":"MultimediaApplication","operatingSystem":"Windows, macOS, Linux","softwareVersion":"1.0.0","inLanguage":"pt-BR","url":"https://scriptingblender.vercel.app/fazenda/","downloadUrl":"https://github.com/ianmodding/ian-modding-tool/releases","author":{"@type":"Person","name":"Ian Modding","url":"https://ianmodding.vercel.app/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"}}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Ian Modding – Structure Builder","applicationCategory":"MultimediaApplication","operatingSystem":"Windows, macOS, Linux","softwareVersion":"1.0.0","inLanguage":"pt-BR","url":"https://scriptingblender.vercel.app/structure-builder/","downloadUrl":"https://github.com/ianmodding/ian-modding-tool/releases","author":{"@type":"Person","name":"Ian Modding","url":"https://ianmodding.vercel.app/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"}}
 </script>
 <script>
 // tema escolhido pela pessoa, aplicado antes de a página aparecer
@@ -33,14 +33,14 @@ try { if (localStorage.getItem('tema') === 'light') document.documentElement.dat
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="/assets/style.css">
-<script type="module" src="/assets/fazenda.js"></script>
+<script type="module" src="/assets/estruturas.js"></script>
 </head>
 <body id="topo">
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
 <header class="topo">
   <div class="wrap">
-    <a class="marca" href="#topo"><i class="logo"></i>Ian Fazenda</a>
+    <a class="marca" href="#topo"><i class="logo"></i>Ian Modding – Structure Builder</a>
     <nav aria-label="Seções">
       <a href="#estruturas">Estruturas</a>
       <a href="#instalar">Instalar</a>
@@ -80,7 +80,7 @@ try { if (localStorage.getItem('tema') === 'light') document.documentElement.dat
         <p class="dica">Arraste para girar</p>
       </div>
       <form class="painel" id="lista" aria-label="Estruturas">
-        <div class="abas" aria-hidden="true"><span>Item</span><span>Tool</span><span>View</span><span class="on">Ian Fazenda</span></div>
+        <div class="abas" aria-hidden="true"><span>Item</span><span class="on">Ian Modding – Structure Builder</span></div>
         <div class="blocos lista">
           <label><input type="radio" name="estrutura" value="silo" checked>Silo grande</label>
           <label><input type="radio" name="estrutura" value="silo_pes">Silo com pés</label>
@@ -88,7 +88,6 @@ try { if (localStorage.getItem('tema') === 'light') document.documentElement.dat
           <label><input type="radio" name="estrutura" value="elevador">Elevador</label>
           <label><input type="radio" name="estrutura" value="secador">Secador</label>
           <label><input type="radio" name="estrutura" value="canos">Canos</label>
-          <label><input type="radio" name="estrutura" value="arco">Galpão em arco</label>
         </div>
       </form>
     </div>
@@ -99,51 +98,45 @@ try { if (localStorage.getItem('tema') === 'light') document.documentElement.dat
   <div class="wrap">
     <div class="abre">
       <span class="rotulo">Estruturas</span>
-      <h2>Sete estruturas em um add-on só</h2>
+      <h2>Seis estruturas em um add-on só</h2>
       <p>Cada uma tem o seu bloco no painel e nasce no cursor 3D. As peças vêm separadas, para você texturizar uma por uma.</p>
     </div>
     <div class="estruturas">
       <article class="card">
-        <img src="/fazenda/silo.jpg" width="720" height="480" loading="lazy" alt="Silo grande criado no Blender pelo add-on">
+        <img src="/structure-builder/silo.jpg" width="720" height="480" loading="lazy" alt="Silo grande criado no Blender pelo add-on">
         <h3>Silo grande</h3>
         <p>Parede de chapa, telhado com respiros, escada com gaiola e ventilador.</p>
         <ul class="chips"><li>raio</li><li>altura</li><li>telhado</li><li>montantes</li><li>respiros</li><li>quantidade</li></ul>
       </article>
       <article class="card">
-        <img src="/fazenda/silo_pes.jpg" width="720" height="480" loading="lazy" alt="Silo com pés criado no Blender pelo add-on">
+        <img src="/structure-builder/silo_pes.jpg" width="720" height="480" loading="lazy" alt="Silo com pés criado no Blender pelo add-on">
         <h3>Silo com pés</h3>
         <p>Silo menor sobre pés travados, com funil embaixo e escada.</p>
         <ul class="chips"><li>raio</li><li>altura dos pés</li><li>corpo</li><li>pés</li><li>quantidade</li></ul>
       </article>
       <article class="card">
-        <img src="/fazenda/silo_torre.jpg" width="720" height="480" loading="lazy" alt="Silo na torre criado no Blender pelo add-on">
+        <img src="/structure-builder/silo_torre.jpg" width="720" height="480" loading="lazy" alt="Silo na torre criado no Blender pelo add-on">
         <h3>Silo na torre</h3>
         <p>Silo com funil em cima de uma torre, com passarela e escada.</p>
         <ul class="chips"><li>raio</li><li>torre</li><li>funil</li><li>colunas</li><li>passarela</li></ul>
       </article>
       <article class="card">
-        <img src="/fazenda/elevador.jpg" width="720" height="480" loading="lazy" alt="Elevador criado no Blender pelo add-on">
+        <img src="/structure-builder/elevador.jpg" width="720" height="480" loading="lazy" alt="Elevador criado no Blender pelo add-on">
         <h3>Elevador</h3>
         <p>Elevador de grãos simples ou duplo, com cabeçote, motor, plataforma e escada.</p>
         <ul class="chips"><li>altura</li><li>dutos</li><li>cabeçote</li><li>duplo</li><li>gaiola</li></ul>
       </article>
       <article class="card">
-        <img src="/fazenda/secador.jpg" width="720" height="480" loading="lazy" alt="Secador criado no Blender pelo add-on">
+        <img src="/structure-builder/secador.jpg" width="720" height="480" loading="lazy" alt="Secador criado no Blender pelo add-on">
         <h3>Secador</h3>
         <p>Torre de secagem com ventiladores, fornalha e chaminé.</p>
         <ul class="chips"><li>fornalha</li><li>chaminé</li><li>gaiola</li></ul>
       </article>
       <article class="card">
-        <img src="/fazenda/canos.jpg" width="720" height="480" loading="lazy" alt="Canos criado no Blender pelo add-on">
+        <img src="/structure-builder/canos.jpg" width="720" height="480" loading="lazy" alt="Canos criado no Blender pelo add-on">
         <h3>Canos</h3>
         <p>Ligam uma saída a vários destinos, com flanges, armação e cabos.</p>
         <ul class="chips"><li>raio</li><li>flanges</li><li>bocais</li><li>armações</li></ul>
-      </article>
-      <article class="card">
-        <img src="/fazenda/arco.jpg" width="720" height="480" loading="lazy" alt="Galpão em arco criado no Blender pelo add-on">
-        <h3>Galpão em arco</h3>
-        <p>Tesouras curvas com terças e telhado.</p>
-        <ul class="chips"><li>largura</li><li>subida</li><li>tesouras</li><li>terças</li><li>beirais</li></ul>
       </article>
     </div>
   </div>
@@ -153,10 +146,10 @@ try { if (localStorage.getItem('tema') === 'light') document.documentElement.dat
   <div class="wrap">
     <div class="abre"><span class="rotulo">Instalação</span><h2>Em quatro passos você está usando</h2></div>
     <ol class="passos">
-      <li class="card"><h3>Baixe o ZIP</h3><p>Na página de Releases, pegue o <code>Addon.Ian.Fazenda.zip</code>, não o <code>Source code</code>. Não descompacte.</p></li>
+      <li class="card"><h3>Baixe o ZIP</h3><p>Na página de Releases, pegue o <code>Addon.Ian.Structure.Builder.zip</code>, não o <code>Source code</code>. Não descompacte.</p></li>
       <li class="card"><h3>Abra os add-ons</h3><p>No Blender, vá em <code>Edit › Preferences › Add-ons</code>.</p></li>
       <li class="card"><h3>Instale e ative</h3><p>Clique em <code>Install…</code> e escolha o ZIP. Do Blender 4.2 em diante, a opção é <code>Install from Disk…</code>, na seta do canto.</p></li>
-      <li class="card"><h3>Abra o painel</h3><p>Na viewport 3D, aperte <kbd>N</kbd> e clique na aba <code>Ian&nbsp;Fazenda</code>.</p></li>
+      <li class="card"><h3>Abra o painel</h3><p>Na viewport 3D, aperte <kbd>N</kbd> e clique na aba <code>Ian Modding – Structure Builder</code>.</p></li>
     </ol>
   </div>
 </section>
@@ -166,7 +159,7 @@ try { if (localStorage.getItem('tema') === 'light') document.documentElement.dat
     <div class="baixar">
       <div>
         <h2>Baixe e use de graça</h2>
-        <p>O Ian Fazenda funciona sozinho ou junto com o Ian Modding Tool. Os dois ficam na página de Releases.</p>
+        <p>O Ian Modding – Structure Builder funciona sozinho ou junto com o Ian Modding Tool. Os dois ficam na página de Releases.</p>
       </div>
       <div>
       <a class="btn preto" href="https://github.com/ianmodding/ian-modding-tool/releases" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>Baixar o add-on (.zip)</a>

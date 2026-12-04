@@ -1,4 +1,4 @@
-// Página do Ian Fazenda: mostra em 3D os modelos feitos pelo add-on (/fazenda/modelos).
+// Página do Ian Modding – Structure Builder: mostra em 3D os modelos feitos pelo add-on (/structure-builder/modelos).
 import './tema.js';
 import * as T from './three.module.min.js';
 import { criarPalco, V } from './palco.js';
@@ -7,8 +7,8 @@ const $ = (id) => document.getElementById(id);
 const num = (v) => v.toLocaleString('pt-BR', { maximumFractionDigits: 1 });
 
 const CORES = {
-  '#b8f900': ['Escada', 'Plataforma', 'Passarela', 'Armacoes', 'Tesoura', 'Amarelo'],
-  '#828b74': ['Ferragem', 'Pes', 'Frisos', 'Flanges', 'Tercas', 'Base', 'Motor', 'Motores', 'Ventilador', 'Ventiladores', 'Tijolo'],
+  '#b8f900': ['Escada', 'Plataforma', 'Passarela', 'Armacoes', 'Amarelo'],
+  '#828b74': ['Ferragem', 'Pes', 'Frisos', 'Flanges', 'Base', 'Motor', 'Motores', 'Ventilador', 'Ventiladores', 'Tijolo'],
   '#aeb6a0': ['Telhado', 'Funil', 'Tampa', 'Saida', 'Transmissao', 'Chamine', 'Venezianas'],
   '#23271e': ['Escuro', 'Preto', 'Detalhes', 'Cabos'],
 };
@@ -19,7 +19,7 @@ const corte = new T.Plane(V(0, 0, -1), 0);
 let grupo, alto = 0, palco;
 
 async function mostrar(nome) {
-  const resposta = await fetch(`/fazenda/modelos/${nome}.json`);
+  const resposta = await fetch(`/structure-builder/modelos/${nome}.json`);
   const pecas = await resposta.json();
   if ($('lista').elements.estrutura.value !== nome) return; // já escolheram outra
 
@@ -33,10 +33,8 @@ async function mostrar(nome) {
     const g = new T.BufferGeometry();
     g.setAttribute('position', new T.Float32BufferAttribute(pontos.map((v) => v / 1000), 3));
     g.setIndex(faces);
-    const vidro = nome === 'arco' && peca === 'Telhado';
     grupo.add(new T.Mesh(g, new T.MeshLambertMaterial({
       color: corDe(peca), flatShading: true, side: T.DoubleSide, clippingPlanes: [corte],
-      ...(vidro && { transparent: true, opacity: 0.2, depthWrite: false }),
     })));
     triangulos += faces.length / 3;
   }
@@ -65,7 +63,7 @@ try {
   const img = new Image();
   const escolher = () => {
     const opcao = $('lista').querySelector(':checked');
-    img.src = `/fazenda/${opcao.value}.jpg`;
+    img.src = `/structure-builder/${opcao.value}.jpg`;
     img.alt = opcao.parentElement.textContent.trim();
   };
   $('modelo').replaceWith(img);

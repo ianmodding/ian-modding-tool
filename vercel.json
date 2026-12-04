@@ -3,5 +3,9 @@
   "framework": null,
   "installCommand": "",
   "buildCommand": "",
-  "outputDirectory": "site"
+  "outputDirectory": "site",
+  "redirects": [
+    { "source": "/fazenda", "destination": "/structure-builder/", "permanent": true },
+    { "source": "/fazenda/", "destination": "/structure-builder/", "permanent": true }
+  ]
 }

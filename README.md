@@ -26,6 +26,7 @@ Add-on gratuito que cria tesouras, terças, telhado e pilares por um painel na b
 | **Terças** | Barras em perfil U sobre as tesouras | Quantidade por lado, perfil, chapa, beiral e recuos |
 | **Telhado** | Telha lisa e cumeeira em duas águas, com UV | Beirais, espessura, cumeeira e tamanho da textura |
 | **Pilares** | Treliças retas, em fileira | Altura, largura, quadros, espessura, quantidade e distância |
+| **Galpão em arco** | Tesouras curvas, terças e telhado de uma vez | Largura, subida do arco, treliça, quantidade, terças e beirais |
 | **Corrigir faces** | Une as barras em uma malha só e remove as faces atravessadas | Nada, é só clicar |
 
 ## Instalação
@@ -36,7 +37,7 @@ Add-on gratuito que cria tesouras, terças, telhado e pilares por um painel na b
    - **Blender 4.2 ou mais novo:** abra a seta no canto superior direito e clique em **Install from Disk…**
    - **Blender 3.0 a 4.1:** clique em **Install…**
 4. Ative o **Ian Modding Tool** na lista.
-5. Na viewport 3D, aperte <kbd>N</kbd> e abra a aba **Ian Modding**.
+5. Na viewport 3D, aperte <kbd>N</kbd> e abra a aba **Ian Modding Tool**.
 
 ## Seu primeiro galpão
 
@@ -64,13 +65,13 @@ Estruturas criadas com o add-on e renderizadas no Blender. As cores foram aplica
 | <img src="assets/exemplo-01.jpg" alt="Galpão completo com telhado"> | <img src="assets/exemplo-02.jpg" alt="Estrutura do galpão sem o telhado"> |
 | <img src="assets/exemplo-03.jpg" alt="Tesouras vistas de dentro do galpão"> | <img src="assets/exemplo-04.jpg" alt="Encontro das tesouras com os pilares"> |
 
-## Ian Fazenda
+## Ian Modding – Structure Builder
 
-Outro add-on gratuito deste repositório. Ele cria silos, elevador, secador, canos e galpão em arco, com UV e sem materiais.
+Outro add-on gratuito deste repositório. Ele cria silos, elevador, secador e canos, com UV e sem materiais.
 
-[![Dois silos criados com o Ian Fazenda](site/fazenda/silo.jpg)](https://scriptingblender.vercel.app/fazenda/)
+[![Dois silos criados com o Ian Modding – Structure Builder](site/structure-builder/silo.jpg)](https://scriptingblender.vercel.app/structure-builder/)
 
-Baixe o `Addon.Ian.Fazenda.zip` na página de [Releases](https://github.com/ianmodding/ian-modding-tool/releases) e instale do mesmo jeito. O painel fica na aba **Ian Fazenda**.
+Baixe o `Addon.Ian.Structure.Builder.zip` na página de [Releases](https://github.com/ianmodding/ian-modding-tool/releases) e instale do mesmo jeito. O painel fica na aba **Ian Modding – Structure Builder**.
 
 ## Ajuda e apoio
 

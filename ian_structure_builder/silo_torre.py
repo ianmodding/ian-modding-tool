@@ -12,7 +12,7 @@ NOME = "Silo na torre"
 ICONE = 'MOD_LATTICE'
 
 
-class FZ_SiloTorreMedidas(PropertyGroup):
+class SB_SiloTorreMedidas(PropertyGroup):
     raio: metros("Raio", 2.0, 1.0, 6.0)
     altura_corpo: metros("Altura do corpo", 3.2, 0.5, 15.0, "Parte redonda do silo")
     altura_telhado: metros("Altura do telhado", 1.2, 0.1, 4.0)

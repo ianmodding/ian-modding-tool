@@ -12,7 +12,7 @@ NOME = "Silo grande"
 ICONE = 'MESH_CYLINDER'
 
 
-class FZ_SiloMedidas(PropertyGroup):
+class SB_SiloMedidas(PropertyGroup):
     raio: metros("Raio", 5.0, 2.5, 15.0)
     altura: metros("Altura da parede", 10.0, 4.0, 30.0)
     altura_telhado: metros("Altura do telhado", 2.8, 0.1, 8.0)
