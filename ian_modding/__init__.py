@@ -17,8 +17,11 @@ bl_info = {
 VERSAO = bl_info["version"]
 SITE_URL = "https://scriptingblender.vercel.app/"
 
+import os
+
 import bpy
 import bmesh
+import bpy.utils.previews
 from bpy.props import (BoolProperty, FloatProperty, IntProperty,
                        PointerProperty)
 from bpy.types import Operator, Panel, PropertyGroup
@@ -28,6 +31,8 @@ try:
     from . import atualizacao
 except ImportError:     # não vai na extensão, onde o Blender já avisa
     atualizacao = None
+
+icones = None           # guarda o icon.png enquanto o add-on está ativo
 
 
 # ---------------------------------------------------------------------------
@@ -944,11 +949,12 @@ class IM_PT_sobre(Panel):
     bl_options = {'DEFAULT_CLOSED'}
 
     def draw_header(self, context):
-        self.layout.label(text="", icon='URL')
+        self.layout.label(text="", icon_value=icones["logo"].icon_id)
 
     def draw(self, context):
         v = VERSAO
         col = self.layout.column(align=True)
+        col.template_icon(icon_value=icones["logo"].icon_id, scale=4.0)
         col.label(text="Ian Modding Tool v%d.%d.%d" % v)
         col.operator("wm.url_open", text="Site e downloads", icon='URL').url = SITE_URL
         col.operator("wm.url_open", text="Apoiar o projeto", icon='FUND').url = SITE_URL + "#apoiar"
@@ -987,6 +993,9 @@ classes = (
 
 
 def register():
+    global icones
+    icones = bpy.utils.previews.new()
+    icones.load("logo", os.path.join(os.path.dirname(__file__), "icon.png"), 'IMAGE')
     if atualizacao:
         atualizacao.register()
     for c in classes:
@@ -1006,6 +1015,7 @@ def unregister():
         bpy.utils.unregister_class(c)
     if atualizacao:
         atualizacao.unregister()
+    bpy.utils.previews.remove(icones)
 
 
 if __name__ == "__main__":
