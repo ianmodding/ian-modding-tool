@@ -50,13 +50,13 @@ function pilar(m) {
 
 // ---------- Desenhos técnicos ----------
 
-const VERDE = '#b8f900';
+const VERDE = 'var(--acento)';
 const reta = (x1, y1, x2, y2, cor = VERDE, w = 3) =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${cor}" stroke-width="${w}" stroke-linecap="round"/>`;
 const texto = (x, y, s, a = 'middle') => `<text x="${x}" y="${y}" text-anchor="${a}">${s}</text>`;
 function cota(x1, y1, x2, y2) {
   const n = Math.hypot(x2 - x1, y2 - y1) || 1, u = (y2 - y1) / n * 5, v = (x2 - x1) / n * 5;
-  const l = (...p) => reta(...p, '#eef1e8', 1.5);
+  const l = (...p) => reta(...p, 'var(--fg)', 1.5);
   return l(x1, y1, x2, y2) + l(x1 - u, y1 + v, x1 + u, y1 - v) + l(x2 - u, y2 + v, x2 + u, y2 - v);
 }
 
@@ -96,7 +96,7 @@ const desenhos = {
   'd-telhado'(W) {
     const cx = W / 2, y0 = 62, inc = 0.36, L = W / 2 - 4, q = Math.min(L * 0.42, 100);
     const agua = (s) => `<g transform="translate(${cx} ${y0 + 16}) scale(${s} 1) rotate(${Math.atan(inc) * 180 / Math.PI})">`
-      + `<rect x="3" y="0" width="${L - 2}" height="7" fill="#eef1e8"/>`
+      + `<rect x="3" y="0" width="${L - 2}" height="7" fill="var(--fg)"/>`
       + [0.22, 0.72].map((t) => `<path d="M${L * t + 26} 9h-26v46h26v-6h-20v-34h20z" fill="#7f8870"/>`).join('') + '</g>';
     return agua(1) + agua(-1)
       + `<path d="M${cx - q} ${y0 + 4 + q * inc}L${cx} ${y0 + 4}L${cx + q} ${y0 + 4 + q * inc}" fill="none" stroke="${VERDE}" stroke-width="9"/>`
@@ -178,3 +178,16 @@ $('copiar').addEventListener('click', async () => {
     aviso('Chave selecionada. Copie com Ctrl+C.');
   }
 });
+
+const raiz = document.documentElement;
+function rotularTema() {
+  const claro = raiz.dataset.theme === 'light';
+  $('tema').setAttribute('aria-label', `Mudar para o tema ${claro ? 'escuro' : 'claro'}`);
+  document.querySelector('meta[name=theme-color]').content = claro ? '#f6f7f1' : '#0b0c0a';
+}
+$('tema').addEventListener('click', () => {
+  raiz.dataset.theme = raiz.dataset.theme === 'light' ? 'dark' : 'light';
+  try { localStorage.setItem('tema', raiz.dataset.theme); } catch {}
+  rotularTema();
+});
+rotularTema();
