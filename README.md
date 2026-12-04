@@ -10,7 +10,7 @@ Add-on gratuito que cria tesouras, terças, telhado e pilares por um painel na b
 
 ![Blender 3.0 ou mais novo](https://img.shields.io/badge/Blender-3.0%2B-B8F900?style=flat-square&logo=blender&logoColor=white&labelColor=171A14)
 ![Gratuito](https://img.shields.io/badge/pre%C3%A7o-gr%C3%A1tis-B8F900?style=flat-square&labelColor=171A14)
-[![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-B8F900?style=flat-square&labelColor=171A14)](LICENSE)
+[![Licença: uso não comercial](https://img.shields.io/badge/licen%C3%A7a-uso%20n%C3%A3o%20comercial-B8F900?style=flat-square&labelColor=171A14)](LICENSE)
 
 ### [Baixar o add-on](https://github.com/ianmodding/ian-modding-tool/releases/latest/download/Addon.Ian.Modding.Tool.zip) · [Testar no site](https://scriptingblender.vercel.app/) · [Apoiar](https://scriptingblender.vercel.app/#apoiar)
 
@@ -76,12 +76,26 @@ Encontrou um problema? [Abra um aviso](https://github.com/ianmodding/ian-modding
 
 O add-on é gratuito. Se ele te poupou tempo, você pode apoiar por [Pix](https://scriptingblender.vercel.app/#apoiar) ou [Buy Me a Coffee](https://buymeacoffee.com/ianmodding).
 
+## Licença
+
+O add-on é gratuito para **uso não comercial**.
+
+| Pode | Não pode |
+| --- | --- |
+| Usar em projetos pessoais, estudos e hobby | Vender o add-on ou incluir em produto pago |
+| Modificar para uso não comercial | Usar em trabalho pago ou para criar modelos à venda |
+| Compartilhar de graça, junto com a licença e os créditos | Remover o aviso de autoria |
+
+Quer usar comercialmente? Peça autorização pelo [Discord](https://discord.com/invite/6YZZzh5cJq).
+
+Esta tabela é só um resumo. O que vale é o texto da [PolyForm Noncommercial 1.0.0](LICENSE). O Three.js, usado no site, segue a licença MIT dele.
+
 ---
 
 <div align="center">
 
 Feito por **Ian Modding**
 
-[Portfólio](https://ianmodding.vercel.app/) · [YouTube](https://www.youtube.com/@ianmodding) · [Discord](https://discord.com/invite/6YZZzh5cJq) · [Licença MIT](LICENSE)
+[Portfólio](https://ianmodding.vercel.app/) · [YouTube](https://www.youtube.com/@ianmodding) · [Discord](https://discord.com/invite/6YZZzh5cJq) · [Licença](LICENSE)
 
 </div>
