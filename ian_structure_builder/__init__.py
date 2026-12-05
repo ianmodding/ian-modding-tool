@@ -29,6 +29,11 @@ from . import (armazem, canos, elevador, elevador_plataforma, peneira,
                peneira_ciclone, secador, secador_ventilador, silo, silo_pes,
                silo_racao, silo_torre)
 
+try:
+    from . import atualizacao
+except ImportError:     # não vai na extensão, onde o Blender já avisa
+    atualizacao = None
+
 # A ordem daqui é a ordem dos blocos no painel.
 ESTRUTURAS = {
     "silo": silo,
@@ -146,6 +151,8 @@ def register():
     global icones
     icones = bpy.utils.previews.new()
     icones.load("logo", os.path.join(os.path.dirname(__file__), "icon.png"), 'IMAGE')
+    if atualizacao:
+        atualizacao.register()
     for c in classes:
         bpy.utils.register_class(c)
     for chave, grupo in grupos.items():
@@ -157,6 +164,8 @@ def unregister():
         delattr(bpy.types.Scene, "structure_" + chave)
     for c in reversed(classes):
         bpy.utils.unregister_class(c)
+    if atualizacao:
+        atualizacao.unregister()
     bpy.utils.previews.remove(icones)
 
 
