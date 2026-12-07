@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ian Modding – Structure Builder | Silos, elevador e secador no Blender</title>
-<meta name="description" content="Add-on gratuito para Blender que cria silo de ração, elevador, secador, peneiras e canos com as medidas que você escolher.">
+<meta name="description" content="Add-on gratuito para Blender que cria silos, armazém em arco, elevador, secador, peneiras e canos com as medidas que você escolher.">
 <meta name="author" content="Ian Modding">
 <meta name="theme-color" content="#0b0c0a">
 <link rel="canonical" href="https://scriptingblender.vercel.app/structure-builder/">
@@ -88,6 +88,7 @@ try { if (localStorage.getItem('tema') === 'light') document.documentElement.dat
           <label><input type="radio" name="estrutura" value="secador_ventilador">Secador com ventiladores</label>
           <label><input type="radio" name="estrutura" value="peneira_ciclone">Peneira com ciclone</label>
           <label><input type="radio" name="estrutura" value="peneira">Peneira grande</label>
+          <label><input type="radio" name="estrutura" value="armazem_arco">Armazém em arco</label>
           <label><input type="radio" name="estrutura" value="canos">Canos</label>
         </div>
       </form>
@@ -99,7 +100,7 @@ try { if (localStorage.getItem('tema') === 'light') document.documentElement.dat
   <div class="wrap">
     <div class="abre">
       <span class="rotulo">Estruturas</span>
-      <h2>Sete estruturas em um add-on só</h2>
+      <h2>Oito estruturas em um add-on só</h2>
       <p>Cada uma tem o seu bloco no painel e nasce no cursor 3D. As peças vêm separadas, para você texturizar uma por uma.</p>
     </div>
     <div class="estruturas">
@@ -138,6 +139,12 @@ try { if (localStorage.getItem('tema') === 'light') document.documentElement.dat
         <h3>Peneira grande</h3>
         <p>Máquina de limpeza com dois pisos, janelas, dutos e ventilador.</p>
         <ul class="chips"><li>altura dos pés</li><li>janelas</li><li>tubulação</li><li>escadas</li></ul>
+      </article>
+      <article class="card">
+        <img src="/structure-builder/armazem_arco.jpg" width="720" height="480" loading="lazy" alt="Armazém em arco criado no Blender pelo add-on">
+        <h3>Armazém em arco</h3>
+        <p>Galpão de chapa com telhado em arco, claraboias, portões e alpendre na frente ou do lado.</p>
+        <ul class="chips"><li>largura</li><li>comprimento</li><li>subida do arco</li><li>claraboias</li><li>alpendre</li></ul>
       </article>
       <article class="card">
         <img src="/structure-builder/canos.jpg" width="720" height="480" loading="lazy" alt="Canos criado no Blender pelo add-on">

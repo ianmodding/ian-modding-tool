@@ -7,7 +7,7 @@ bl_info = {
     "version": (1, 7, 0),
     "blender": (3, 0, 0),
     "location": "Visualização 3D > Barra lateral (N) > Ian Modding – Structure Builder",
-    "description": "Cria silos, elevador, secador, peneiras e canos com medidas ajustáveis",
+    "description": "Cria silos, armazém, elevador, secador, peneiras e canos com medidas ajustáveis",
     "doc_url": "https://scriptingblender.vercel.app/structure-builder/",
     "tracker_url": "https://github.com/ianmodding/ian-modding-tool/issues",
     "category": "Add Mesh",
@@ -25,7 +25,7 @@ import bpy.utils.previews
 from bpy.props import PointerProperty, StringProperty
 from bpy.types import Operator, Panel
 
-from . import (canos, elevador_plataforma, peneira, peneira_ciclone,
+from . import (armazem_arco, canos, elevador_plataforma, peneira, peneira_ciclone,
                secador_ventilador, silo_grande, silo_racao)
 
 try:
@@ -41,6 +41,7 @@ ESTRUTURAS = {
     "secador_ventilador": secador_ventilador,
     "peneira_ciclone": peneira_ciclone,
     "peneira": peneira,
+    "armazem_arco": armazem_arco,
     "canos": canos,
 }
 

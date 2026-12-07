@@ -67,7 +67,7 @@ Estruturas criadas com o add-on e renderizadas no Blender. As cores foram aplica
 
 ## Ian Modding – Structure Builder
 
-Outro add-on gratuito deste repositório. Ele cria silo de ração, elevador, secador, peneiras e canos, com UV e sem materiais.
+Outro add-on gratuito deste repositório. Ele cria silos, armazém em arco, elevador, secador, peneiras e canos, com UV e sem materiais.
 
 [![Silo de ração criado com o Ian Modding – Structure Builder](site/structure-builder/silo_racao.jpg)](https://scriptingblender.vercel.app/structure-builder/)
 

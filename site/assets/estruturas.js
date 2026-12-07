@@ -8,9 +8,9 @@ const num = (v) => v.toLocaleString('pt-BR', { maximumFractionDigits: 1 });
 
 const CORES = {
   '#b8f900': ['Escada', 'Plataforma', 'Passarela', 'Armacoes', 'Amarelo', 'Corrimao', 'Portas', 'Molduras', 'Portoes', 'Protecao', 'Canos', 'Patamar'],
-  '#828b74': ['Ferragem', 'Pes', 'Frisos', 'Flanges', 'Base', 'Motor', 'Motores', 'Ventilador', 'Ventiladores', 'Tijolo', 'Estrutura', 'Grade', 'Postes', 'Chapas', 'Faixas', 'Trelica', 'Torres', 'Vigas', 'Cumeeira', 'Bica', 'Aros', 'Pe', 'Emendas', 'Montantes', 'Nervuras', 'Beiral'],
-  '#aeb6a0': ['Telhado', 'Funil', 'Tampa', 'Saida', 'Transmissao', 'Chamine', 'Venezianas', 'Tubos', 'Ciclone', 'Oitoes', 'Cobertura', 'Piso', 'Chapeu', 'Tampas', 'Moegas', 'Cabecote', 'Respiros', 'Topo'],
-  '#23271e': ['Escuro', 'Preto', 'Detalhes', 'Cabos', 'Correia', 'Bocas'],
+  '#828b74': ['Ferragem', 'Pes', 'Frisos', 'Flanges', 'Base', 'Motor', 'Motores', 'Ventilador', 'Ventiladores', 'Tijolo', 'Estrutura', 'Grade', 'Postes', 'Chapas', 'Faixas', 'Trelica', 'Torres', 'Vigas', 'Cumeeira', 'Bica', 'Aros', 'Pe', 'Emendas', 'Montantes', 'Nervuras', 'Beiral', 'Pilares'],
+  '#aeb6a0': ['Telhado', 'Funil', 'Tampa', 'Saida', 'Transmissao', 'Chamine', 'Venezianas', 'Tubos', 'Ciclone', 'Oitoes', 'Cobertura', 'Piso', 'Chapeu', 'Tampas', 'Moegas', 'Cabecote', 'Respiros', 'Topo', 'Alpendre'],
+  '#23271e': ['Escuro', 'Preto', 'Detalhes', 'Cabos', 'Correia', 'Bocas', 'Claraboias'],
 };
 const corDe = (peca) => Object.keys(CORES).find((c) => CORES[c].includes(peca)) || '#d5dbc8';
 
