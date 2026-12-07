@@ -122,7 +122,6 @@ figcaption{text-align:center;margin-top:10px;font-size:14px;color:var(--suave)}
 .estruturas article>:not(img){margin-inline:22px}
 .estruturas img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;margin-bottom:20px}
 .estruturas .chips{margin-top:auto;padding-top:16px}
-.tutorial{display:block;width:min(900px,100%);height:auto;margin-inline:auto;border:1px solid var(--linha);border-radius:var(--raio);background:var(--preto)}
 .foto img{display:block;width:100%;height:auto;border:1px solid var(--linha);border-radius:var(--raio)}
 
 .passos{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:p}
@@ -199,7 +198,6 @@ footer::before{content:"";position:absolute;inset:0 0 auto;height:2px;background
 .texto a{color:var(--acento)}
 .texto .duas{grid-template-columns:1fr 280px;gap:36px 56px}
 .figura{display:block;width:min(720px,100%);height:auto;margin-top:24px;border:1px solid var(--linha);border-radius:var(--raio)}
-.texto .tutorial{margin:24px 0 0;width:min(760px,100%)}
 .etapas{display:grid;gap:14px;margin-top:24px;counter-reset:e}
 .etapas>li{position:relative;padding-left:44px;counter-increment:e}
 .etapas>li::before{content:counter(e);position:absolute;left:0;top:-1px;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--verde);color:var(--preto);font:700 15px "Space Grotesk",sans-serif}
