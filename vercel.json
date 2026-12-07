@@ -5,7 +5,9 @@
   "buildCommand": "",
   "outputDirectory": "site",
   "redirects": [
-    { "source": "/fazenda", "destination": "/structure-builder/", "permanent": true },
-    { "source": "/fazenda/", "destination": "/structure-builder/", "permanent": true }
+    { "source": "/fazenda", "destination": "/", "permanent": true },
+    { "source": "/fazenda/", "destination": "/", "permanent": true },
+    { "source": "/structure-builder", "destination": "/", "permanent": true },
+    { "source": "/structure-builder/:caminho*", "destination": "/", "permanent": true }
   ]
 }

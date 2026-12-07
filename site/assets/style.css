@@ -86,11 +86,6 @@ h1 em{display:block;width:fit-content;font-style:normal;background:var(--verde);
 .criar button{min-height:36px;border:0;border-radius:5px;background:#545454;color:#fff;padding:0 12px}
 .criar button:hover{filter:brightness(1.15)}
 .criar [type=submit]{background:var(--verde);color:var(--preto);font-weight:600}
-.lista label{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 12px;border-radius:5px;background:#353535;font-weight:600;cursor:pointer}
-.lista label:hover{filter:brightness(1.15)}
-.lista label:has(:checked){background:var(--verde);color:var(--preto)}
-.lista label:has(:focus-visible){outline:2px solid #fff;outline-offset:-4px}
-.lista input{width:16px;height:16px;margin:0;accent-color:var(--preto)}
 
 section>.wrap{padding-block:88px;border-top:1px solid var(--linha)}
 .hero+section>.wrap{border-top:0}
@@ -116,12 +111,6 @@ section>.wrap{padding-block:88px;border-top:1px solid var(--linha)}
 .chips li{border:1px solid var(--linha);border-radius:6px;background:var(--bg);color:var(--suave);font:400 13px/1 var(--mono);padding:6px 9px}
 .p-corrigir svg{display:block;width:100%;max-width:260px;margin-inline:auto}
 figcaption{text-align:center;margin-top:10px;font-size:14px;color:var(--suave)}
-.estruturas{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.estruturas article{display:flex;flex-direction:column;padding:0 0 22px;overflow:hidden;transition:border-color .2s}
-.estruturas article:hover{border-color:var(--borda)}
-.estruturas article>:not(img){margin-inline:22px}
-.estruturas img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;margin-bottom:20px}
-.estruturas .chips{margin-top:auto;padding-top:16px}
 .foto img{display:block;width:100%;height:auto;border:1px solid var(--linha);border-radius:var(--raio)}
 
 .passos{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:p}
@@ -228,9 +217,6 @@ section>.campos:first-of-type{margin-top:24px}
 .intro{grid-template-columns:minmax(0,1fr);gap:16px}
 .janela{grid-template-columns:minmax(0,1fr) 250px;height:480px}
 .dados div:nth-child(-n+3){display:none}
-.dados.modelo{gap:14px}
-.dados.modelo div{display:flex}
-.dados.modelo div:last-child{display:none}
 .topo .wrap{gap:20px}
 .tema+.btn{margin-left:-10px}
 .topo nav{gap:18px}
@@ -239,7 +225,6 @@ section>.campos:first-of-type{margin-top:24px}
 .pecas .p-corrigir{grid-template-columns:1fr 1fr}
 .p-corrigir>div{grid-column:1/-1}
 .passos{grid-template-columns:1fr 1fr}
-.estruturas{grid-template-columns:1fr 1fr}
 .duas{gap:36px 40px}
 section>.wrap{padding-block:60px}
 .hero{padding-bottom:56px}
@@ -261,8 +246,6 @@ section>.wrap{padding-block:60px}
 .campo,.criar button{min-height:44px}
 .painel legend label{min-height:44px}
 .dados{left:14px;top:12px;font-size:13px}
-.dados.modelo{gap:10px}
-.dados.modelo div{gap:4px}
 .dica{left:14px}
 .pecas,.passos,.duas,#duvidas .duas,.pecas .p-arco,.pecas .p-corrigir{grid-template:none;grid-template-columns:minmax(0,1fr)}
 .pecas>article,.pecas .p-arco,.pecas .p-corrigir{grid-area:auto}
@@ -270,7 +253,6 @@ section>.wrap{padding-block:60px}
 .pecas .p-arco{padding:22px 0 0 22px}
 .p-arco div{padding-right:22px}
 .p-arco img{width:calc(100% + 22px);max-width:none;margin-left:-22px;height:220px}
-.estruturas{grid-template-columns:minmax(0,1fr)}
 .topo .marca{white-space:normal;line-height:1.2}
 .p-tesoura .fig{height:160px}
 .p-telhado .fig{height:195px}

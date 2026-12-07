@@ -65,14 +65,6 @@ Estruturas criadas com o add-on e renderizadas no Blender. As cores foram aplica
 | <img src="assets/exemplo-01.jpg" alt="Galpão completo com telhado"> | <img src="assets/exemplo-02.jpg" alt="Estrutura do galpão sem o telhado"> |
 | <img src="assets/exemplo-03.jpg" alt="Tesouras vistas de dentro do galpão"> | <img src="assets/exemplo-04.jpg" alt="Encontro das tesouras com os pilares"> |
 
-## Ian Modding – Structure Builder
-
-Outro add-on gratuito deste repositório. Ele cria silos, armazém em arco, elevador, secador, peneiras e canos, com UV e sem materiais.
-
-[![Silo de ração criado com o Ian Modding – Structure Builder](site/structure-builder/silo_racao.jpg)](https://scriptingblender.vercel.app/structure-builder/)
-
-Baixe o `Addon.Ian.Structure.Builder.zip` na página de [Releases](https://github.com/ianmodding/ian-modding-tool/releases) e instale do mesmo jeito. O painel fica na aba **Ian Modding – Structure Builder**.
-
 ## Ajuda e apoio
 
 Encontrou um problema? [Abra um aviso](https://github.com/ianmodding/ian-modding-tool/issues) com a mensagem de erro e a sua versão do Blender.
