@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ian Modding – Structure Builder | Silos, elevador e secador no Blender</title>
-<meta name="description" content="Add-on gratuito para Blender que cria armazém, silos, elevador, secador, peneiras e canos com as medidas que você escolher.">
+<meta name="description" content="Add-on gratuito para Blender que cria silo de ração, elevador, secador, peneiras e canos com as medidas que você escolher.">
 <meta name="author" content="Ian Modding">
 <meta name="theme-color" content="#0b0c0a">
 <link rel="canonical" href="https://scriptingblender.vercel.app/structure-builder/">
@@ -82,17 +82,11 @@ try { if (localStorage.getItem('tema') === 'light') document.documentElement.dat
       <form class="painel" id="lista" aria-label="Estruturas">
         <div class="abas" aria-hidden="true"><span>Item</span><span class="on">Ian Modding – Structure Builder</span></div>
         <div class="blocos lista">
-          <label><input type="radio" name="estrutura" value="silo" checked>Silo grande</label>
-          <label><input type="radio" name="estrutura" value="silo_pes">Silo com pés</label>
-          <label><input type="radio" name="estrutura" value="silo_torre">Silo na torre</label>
-          <label><input type="radio" name="estrutura" value="silo_racao">Silo de ração</label>
-          <label><input type="radio" name="estrutura" value="elevador">Elevador</label>
+          <label><input type="radio" name="estrutura" value="silo_racao" checked>Silo de ração</label>
           <label><input type="radio" name="estrutura" value="elevador_plataforma">Elevador com plataforma</label>
-          <label><input type="radio" name="estrutura" value="secador">Secador</label>
           <label><input type="radio" name="estrutura" value="secador_ventilador">Secador com ventiladores</label>
           <label><input type="radio" name="estrutura" value="peneira_ciclone">Peneira com ciclone</label>
           <label><input type="radio" name="estrutura" value="peneira">Peneira grande</label>
-          <label><input type="radio" name="estrutura" value="armazem">Armazém</label>
           <label><input type="radio" name="estrutura" value="canos">Canos</label>
         </div>
       </form>
@@ -104,28 +98,10 @@ try { if (localStorage.getItem('tema') === 'light') document.documentElement.dat
   <div class="wrap">
     <div class="abre">
       <span class="rotulo">Estruturas</span>
-      <h2>Doze estruturas em um add-on só</h2>
+      <h2>Seis estruturas em um add-on só</h2>
       <p>Cada uma tem o seu bloco no painel e nasce no cursor 3D. As peças vêm separadas, para você texturizar uma por uma.</p>
     </div>
     <div class="estruturas">
-      <article class="card">
-        <img src="/structure-builder/silo.jpg" width="720" height="480" loading="lazy" alt="Silo grande criado no Blender pelo add-on">
-        <h3>Silo grande</h3>
-        <p>Parede de chapa, telhado com respiros, escada com gaiola e ventilador.</p>
-        <ul class="chips"><li>raio</li><li>altura</li><li>telhado</li><li>montantes</li><li>respiros</li><li>quantidade</li></ul>
-      </article>
-      <article class="card">
-        <img src="/structure-builder/silo_pes.jpg" width="720" height="480" loading="lazy" alt="Silo com pés criado no Blender pelo add-on">
-        <h3>Silo com pés</h3>
-        <p>Silo menor sobre pés travados, com funil embaixo e escada.</p>
-        <ul class="chips"><li>raio</li><li>altura dos pés</li><li>corpo</li><li>pés</li><li>quantidade</li></ul>
-      </article>
-      <article class="card">
-        <img src="/structure-builder/silo_torre.jpg" width="720" height="480" loading="lazy" alt="Silo na torre criado no Blender pelo add-on">
-        <h3>Silo na torre</h3>
-        <p>Silo com funil em cima de uma torre, com passarela e escada.</p>
-        <ul class="chips"><li>raio</li><li>torre</li><li>funil</li><li>colunas</li><li>passarela</li></ul>
-      </article>
       <article class="card">
         <img src="/structure-builder/silo_racao.jpg" width="720" height="480" loading="lazy" alt="Silo de ração criado no Blender pelo add-on">
         <h3>Silo de ração</h3>
@@ -133,22 +109,10 @@ try { if (localStorage.getItem('tema') === 'light') document.documentElement.dat
         <ul class="chips"><li>raio</li><li>altura</li><li>funil</li><li>pés</li><li>canos</li><li>quantidade</li></ul>
       </article>
       <article class="card">
-        <img src="/structure-builder/elevador.jpg" width="720" height="480" loading="lazy" alt="Elevador criado no Blender pelo add-on">
-        <h3>Elevador</h3>
-        <p>Elevador de grãos simples ou duplo, com cabeçote, motor, plataforma e escada.</p>
-        <ul class="chips"><li>altura</li><li>dutos</li><li>cabeçote</li><li>duplo</li><li>gaiola</li></ul>
-      </article>
-      <article class="card">
         <img src="/structure-builder/elevador_plataforma.jpg" width="720" height="480" loading="lazy" alt="Elevador com plataforma criado no Blender pelo add-on">
         <h3>Elevador com plataforma</h3>
         <p>Dois dutos, moegas no pé e cabeçote com motor em cima de uma plataforma.</p>
         <ul class="chips"><li>altura</li><li>dutos</li><li>plataforma</li><li>moegas</li><li>motor</li></ul>
-      </article>
-      <article class="card">
-        <img src="/structure-builder/secador.jpg" width="720" height="480" loading="lazy" alt="Secador criado no Blender pelo add-on">
-        <h3>Secador</h3>
-        <p>Torre de secagem com ventiladores, fornalha e chaminé.</p>
-        <ul class="chips"><li>fornalha</li><li>chaminé</li><li>gaiola</li></ul>
       </article>
       <article class="card">
         <img src="/structure-builder/secador_ventilador.jpg" width="720" height="480" loading="lazy" alt="Secador com ventiladores criado no Blender pelo add-on">
@@ -167,12 +131,6 @@ try { if (localStorage.getItem('tema') === 'light') document.documentElement.dat
         <h3>Peneira grande</h3>
         <p>Máquina de limpeza com dois pisos, janelas, dutos e ventilador.</p>
         <ul class="chips"><li>altura dos pés</li><li>janelas</li><li>tubulação</li><li>escadas</li></ul>
-      </article>
-      <article class="card">
-        <img src="/structure-builder/armazem.jpg" width="720" height="480" loading="lazy" alt="Armazém de grãos criado no Blender pelo add-on">
-        <h3>Armazém</h3>
-        <p>Galpão de grãos com telhado reto ou em arco, com ou sem interior e esteira.</p>
-        <ul class="chips"><li>largura</li><li>vãos</li><li>arco</li><li>interior</li><li>esteira</li></ul>
       </article>
       <article class="card">
         <img src="/structure-builder/canos.jpg" width="720" height="480" loading="lazy" alt="Canos criado no Blender pelo add-on">

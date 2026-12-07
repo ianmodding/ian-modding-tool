@@ -64,7 +64,7 @@ try { if (localStorage.getItem('tema') === 'light') document.documentElement.dat
 <div>
 <h2>Os dois add-ons</h2>
 <p>O <strong>Ian Modding Tool</strong> cria galpões metálicos: tesouras, terças, telhado e pilares.</p>
-<p>O <strong>Structure Builder</strong> cria o que fica em volta: silos, elevadores, secadores, peneiras, armazém e canos.</p>
+<p>O <strong>Structure Builder</strong> cria o que fica em volta: silo de ração, elevador, secador, peneiras e canos.</p>
 <p>São gratuitos e separados. Você pode instalar só um ou usar os dois juntos.</p>
 </div>
 <video src="/assets/video.mp4" poster="/assets/video.jpg" width="720" height="1280" controls playsinline preload="none" aria-label="Vídeo de 36 segundos com as estruturas criadas pelos dois add-ons"></video>
@@ -221,66 +221,6 @@ try { if (localStorage.getItem('tema') === 'light') document.documentElement.dat
 
 <section id="lista">
 <h2>Todas as estruturas</h2>
-<article class="peca" id="silo">
-<img src="/structure-builder/silo.jpg" width="720" height="480" loading="lazy" alt="Silo grande no Blender">
-<div><h3>Silo grande</h3><p>Silo de chapa apoiado no chão, com escada, respiros e ventilador. Com mais de um, eles saem em fila.</p></div>
-<details class="campos"><summary>Campos e valores padrão</summary><table><thead><tr><th scope="col">Campo</th><th scope="col">Padrão</th></tr></thead><tbody>
-<tr><th scope="row">Raio</th><td>5 m</td></tr>
-<tr><th scope="row">Altura da parede</th><td>10 m</td></tr>
-<tr><th scope="row">Altura do telhado</th><td>2,8 m</td></tr>
-<tr><th scope="row">Quantidade</th><td>2</td></tr>
-<tr><th scope="row">Vão entre os silos</th><td>2 m</td></tr>
-<tr><th scope="row">Montantes<small>Barras em pé na parede</small></th><td>18</td></tr>
-<tr><th scope="row">Nervuras do telhado</th><td>36</td></tr>
-<tr><th scope="row">Respiros</th><td>10</td></tr>
-<tr><th scope="row">Gaiola na escada</th><td>ligado</td></tr>
-<tr><th scope="row">Posição da escada</th><td>−90°</td></tr>
-<tr><th scope="row">Ventilador</th><td>ligado</td></tr>
-<tr><th scope="row">Posição do ventilador</th><td>90°</td></tr>
-<tr><th scope="row">Tamanho da textura<small>Metros que a textura cobre antes de repetir</small></th><td>2 m</td></tr>
-</tbody></table></details>
-</article>
-<article class="peca" id="silo_pes">
-<img src="/structure-builder/silo_pes.jpg" width="720" height="480" loading="lazy" alt="Silo com pés no Blender">
-<div><h3>Silo com pés</h3><p>Silo menor, sobre pés travados e com funil embaixo.</p></div>
-<details class="campos"><summary>Campos e valores padrão</summary><table><thead><tr><th scope="col">Campo</th><th scope="col">Padrão</th></tr></thead><tbody>
-<tr><th scope="row">Raio</th><td>2 m</td></tr>
-<tr><th scope="row">Altura dos pés<small>Altura onde começa o corpo do silo</small></th><td>2,8 m</td></tr>
-<tr><th scope="row">Altura do corpo</th><td>5,2 m</td></tr>
-<tr><th scope="row">Altura do telhado</th><td>1,1 m</td></tr>
-<tr><th scope="row">Quantidade</th><td>1</td></tr>
-<tr><th scope="row">Vão entre os silos</th><td>2 m</td></tr>
-<tr><th scope="row">Pés</th><td>10</td></tr>
-<tr><th scope="row">Nervuras do telhado</th><td>20</td></tr>
-<tr><th scope="row">Respiros</th><td>4</td></tr>
-<tr><th scope="row">Gaiola na escada</th><td>ligado</td></tr>
-<tr><th scope="row">Posição da escada</th><td>−20°</td></tr>
-<tr><th scope="row">Tamanho da textura<small>Metros que a textura cobre antes de repetir</small></th><td>1,5 m</td></tr>
-</tbody></table></details>
-</article>
-<article class="peca" id="silo_torre">
-<img src="/structure-builder/silo_torre.jpg" width="720" height="480" loading="lazy" alt="Silo na torre no Blender">
-<div><h3>Silo na torre</h3><p>Silo com funil em cima de uma torre de vigas, com passarela e escada.</p></div>
-<details class="campos"><summary>Campos e valores padrão</summary><table><thead><tr><th scope="col">Campo</th><th scope="col">Padrão</th></tr></thead><tbody>
-<tr><th scope="row">Raio</th><td>2 m</td></tr>
-<tr><th scope="row">Altura do corpo<small>Parte redonda do silo</small></th><td>3,2 m</td></tr>
-<tr><th scope="row">Altura do telhado</th><td>1,2 m</td></tr>
-<tr><th scope="row">Altura do funil</th><td>1,2 m</td></tr>
-<tr><th scope="row">Altura da passarela</th><td>4 m</td></tr>
-<tr><th scope="row">Da passarela ao silo</th><td>1,8 m</td></tr>
-<tr><th scope="row">Folga da torre<small>Quanto a torre passa do silo em cada lado</small></th><td>0,2 m</td></tr>
-<tr><th scope="row">Grossura das colunas</th><td>0,18 m</td></tr>
-<tr><th scope="row">Grossura das vigas</th><td>0,14 m</td></tr>
-<tr><th scope="row">Quantidade</th><td>1</td></tr>
-<tr><th scope="row">Vão entre as torres</th><td>2,5 m</td></tr>
-<tr><th scope="row">Montantes<small>Barras em pé na parede</small></th><td>12</td></tr>
-<tr><th scope="row">Nervuras do telhado</th><td>24</td></tr>
-<tr><th scope="row">Respiros</th><td>4</td></tr>
-<tr><th scope="row">Passarela e escada</th><td>ligado</td></tr>
-<tr><th scope="row">Gaiola na escada</th><td>ligado</td></tr>
-<tr><th scope="row">Tamanho da textura<small>Metros que a textura cobre antes de repetir</small></th><td>1,5 m</td></tr>
-</tbody></table></details>
-</article>
 <article class="peca" id="silo_racao">
 <img src="/structure-builder/silo_racao.jpg" width="720" height="480" loading="lazy" alt="Silo de ração no Blender">
 <div><h3>Silo de ração</h3><p>Silo de chapa ondulada sobre pés, com funil, base de concreto e dois canos que descem do telhado. Desligue Chapa ondulada para a malha ficar mais leve.</p></div>
@@ -298,23 +238,6 @@ try { if (localStorage.getItem('tema') === 'light') document.documentElement.dat
 <tr><th scope="row">Tamanho da textura<small>Metros que a textura cobre antes de repetir</small></th><td>1 m</td></tr>
 </tbody></table></details>
 </article>
-<article class="peca" id="elevador">
-<img src="/structure-builder/elevador.jpg" width="720" height="480" loading="lazy" alt="Elevador no Blender">
-<div><h3>Elevador</h3><p>Elevador de grãos. Ligue Elevador duplo para criar dois, um ao lado do outro.</p></div>
-<details class="campos"><summary>Campos e valores padrão</summary><table><thead><tr><th scope="col">Campo</th><th scope="col">Padrão</th></tr></thead><tbody>
-<tr><th scope="row">Altura<small>Altura até os cabeçotes</small></th><td>15 m</td></tr>
-<tr><th scope="row">Largura do duto</th><td>0,4 m</td></tr>
-<tr><th scope="row">Distância entre dutos</th><td>0,75 m</td></tr>
-<tr><th scope="row">Largura do cabeçote</th><td>0,62 m</td></tr>
-<tr><th scope="row">Distância das emendas</th><td>1,8 m</td></tr>
-<tr><th scope="row">Elevador duplo</th><td>desligado</td></tr>
-<tr><th scope="row">Distância do segundo<small>Só vale no elevador duplo</small></th><td>0,9 m</td></tr>
-<tr><th scope="row">Gaiola na escada</th><td>ligado</td></tr>
-<tr><th scope="row">Começo da gaiola</th><td>2,2 m</td></tr>
-<tr><th scope="row">Grossura do guarda-corpo</th><td>0,045 m</td></tr>
-<tr><th scope="row">Tamanho da textura<small>Metros que a textura cobre antes de repetir</small></th><td>1 m</td></tr>
-</tbody></table></details>
-</article>
 <article class="peca" id="elevador_plataforma">
 <img src="/structure-builder/elevador_plataforma.jpg" width="720" height="480" loading="lazy" alt="Elevador com plataforma no Blender">
 <div><h3>Elevador com plataforma</h3><p>Dois dutos, moegas com bocas redondas no pé e cabeçote com motor em cima de uma plataforma com guarda-corpo.</p></div>
@@ -327,16 +250,6 @@ try { if (localStorage.getItem('tema') === 'light') document.documentElement.dat
 <tr><th scope="row">Moegas no pé</th><td>ligado</td></tr>
 <tr><th scope="row">Motor</th><td>ligado</td></tr>
 <tr><th scope="row">Tamanho da textura<small>Metros que a textura cobre antes de repetir</small></th><td>1 m</td></tr>
-</tbody></table></details>
-</article>
-<article class="peca" id="secador">
-<img src="/structure-builder/secador.jpg" width="720" height="480" loading="lazy" alt="Secador no Blender">
-<div><h3>Secador</h3><p>Torre de secagem. A fornalha e a chaminé são opcionais.</p></div>
-<details class="campos"><summary>Campos e valores padrão</summary><table><thead><tr><th scope="col">Campo</th><th scope="col">Padrão</th></tr></thead><tbody>
-<tr><th scope="row">Fornalha e chaminé</th><td>ligado</td></tr>
-<tr><th scope="row">Altura da chaminé</th><td>12,5 m</td></tr>
-<tr><th scope="row">Gaiola na escada</th><td>ligado</td></tr>
-<tr><th scope="row">Tamanho da textura<small>Metros que a textura cobre antes de repetir</small></th><td>1,5 m</td></tr>
 </tbody></table></details>
 </article>
 <article class="peca" id="secador_ventilador">
@@ -374,26 +287,6 @@ try { if (localStorage.getItem('tema') === 'light') document.documentElement.dat
 <tr><th scope="row">Janelas por porta</th><td>3</td></tr>
 <tr><th scope="row">Tubulação e ventilador</th><td>ligado</td></tr>
 <tr><th scope="row">Escadas</th><td>desligado</td></tr>
-<tr><th scope="row">Tamanho da textura<small>Metros que a textura cobre antes de repetir</small></th><td>1 m</td></tr>
-</tbody></table></details>
-</article>
-<article class="peca" id="armazem">
-<img src="/structure-builder/armazem.jpg" width="720" height="480" loading="lazy" alt="Armazém no Blender">
-<div><h3>Armazém</h3><p>Galpão de grãos com telhado reto ou em arco. Desligue Com interior se ele só vai aparecer por fora, porque o modelo fica mais leve.</p></div>
-<details class="campos"><summary>Campos e valores padrão</summary><table><thead><tr><th scope="col">Campo</th><th scope="col">Padrão</th></tr></thead><tbody>
-<tr><th scope="row">Largura</th><td>24 m</td></tr>
-<tr><th scope="row">Vãos<small>Quantos espaços entre pilares no comprimento</small></th><td>12</td></tr>
-<tr><th scope="row">Distância entre pilares</th><td>5 m</td></tr>
-<tr><th scope="row">Altura da parede</th><td>4 m</td></tr>
-<tr><th scope="row">Altura do telhado<small>Do topo da parede até a cumeeira</small></th><td>8,5 m</td></tr>
-<tr><th scope="row">Beiral</th><td>0,9 m</td></tr>
-<tr><th scope="row">Telhado em arco</th><td>desligado</td></tr>
-<tr><th scope="row">Com interior</th><td>ligado</td></tr>
-<tr><th scope="row">Esteira<small>Leva o grão do elevador para dentro do armazém</small></th><td>ligado</td></tr>
-<tr><th scope="row">Comprimento da esteira<small>Parte que fica para fora, até o elevador</small></th><td>14 m</td></tr>
-<tr><th scope="row">Ventiladores</th><td>ligado</td></tr>
-<tr><th scope="row">Portões do lado</th><td>ligado</td></tr>
-<tr><th scope="row">Lanternim<small>Saída de ar em cima do telhado</small></th><td>ligado</td></tr>
 <tr><th scope="row">Tamanho da textura<small>Metros que a textura cobre antes de repetir</small></th><td>1 m</td></tr>
 </tbody></table></details>
 </article>
