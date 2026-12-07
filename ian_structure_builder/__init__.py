@@ -4,10 +4,10 @@
 bl_info = {
     "name": "Ian Modding – Structure Builder",
     "author": "Ian Modding",
-    "version": (1, 5, 0),
+    "version": (1, 7, 0),
     "blender": (3, 0, 0),
     "location": "Visualização 3D > Barra lateral (N) > Ian Modding – Structure Builder",
-    "description": "Cria silo de ração, elevador, secador, peneiras e canos com medidas ajustáveis",
+    "description": "Cria silos, elevador, secador, peneiras e canos com medidas ajustáveis",
     "doc_url": "https://scriptingblender.vercel.app/structure-builder/",
     "tracker_url": "https://github.com/ianmodding/ian-modding-tool/issues",
     "category": "Add Mesh",
@@ -26,7 +26,7 @@ from bpy.props import PointerProperty, StringProperty
 from bpy.types import Operator, Panel
 
 from . import (canos, elevador_plataforma, peneira, peneira_ciclone,
-               secador_ventilador, silo_racao)
+               secador_ventilador, silo_grande, silo_racao)
 
 try:
     from . import atualizacao
@@ -35,6 +35,7 @@ except ImportError:     # não vai na extensão, onde o Blender já avisa
 
 # A ordem daqui é a ordem dos blocos no painel.
 ESTRUTURAS = {
+    "silo_grande": silo_grande,
     "silo_racao": silo_racao,
     "elevador_plataforma": elevador_plataforma,
     "secador_ventilador": secador_ventilador,
@@ -106,7 +107,7 @@ def novo_painel(chave, modulo):
         "bl_space_type": 'VIEW_3D',
         "bl_region_type": 'UI',
         "bl_category": ABA,
-        "bl_options": set() if chave == "silo_racao" else {'DEFAULT_CLOSED'},
+        "bl_options": set() if chave == "silo_grande" else {'DEFAULT_CLOSED'},
         "draw_header": draw_header,
         "draw": draw,
     })

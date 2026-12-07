@@ -23,7 +23,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Ian Modding – Structure Builder","applicationCategory":"MultimediaApplication","operatingSystem":"Windows, macOS, Linux","softwareVersion":"1.5.0","inLanguage":"pt-BR","url":"https://scriptingblender.vercel.app/structure-builder/","downloadUrl":"https://github.com/ianmodding/ian-modding-tool/releases","author":{"@type":"Person","name":"Ian Modding","url":"https://ianmodding.vercel.app/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"}}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Ian Modding – Structure Builder","applicationCategory":"MultimediaApplication","operatingSystem":"Windows, macOS, Linux","softwareVersion":"1.7.0","inLanguage":"pt-BR","url":"https://scriptingblender.vercel.app/structure-builder/","downloadUrl":"https://github.com/ianmodding/ian-modding-tool/releases","author":{"@type":"Person","name":"Ian Modding","url":"https://ianmodding.vercel.app/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"}}
 </script>
 <script>
 // tema escolhido pela pessoa, aplicado antes de a página aparecer
@@ -69,7 +69,7 @@ try { if (localStorage.getItem('tema') === 'light') document.documentElement.dat
           <a class="btn verde" href="https://github.com/ianmodding/ian-modding-tool/releases" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>Baixar grátis</a>
           <a class="btn" href="#estruturas">Ver estruturas</a>
         </div>
-        <div class="meta"><span>versão <b>1.5.0</b></span><span>Blender <b>3.0+</b></span><span><b>.zip</b> de instalação</span></div>
+        <div class="meta"><span>versão <b>1.7.0</b></span><span>Blender <b>3.0+</b></span><span><b>.zip</b> de instalação</span></div>
       </div>
     </div>
 
@@ -82,7 +82,8 @@ try { if (localStorage.getItem('tema') === 'light') document.documentElement.dat
       <form class="painel" id="lista" aria-label="Estruturas">
         <div class="abas" aria-hidden="true"><span>Item</span><span class="on">Ian Modding – Structure Builder</span></div>
         <div class="blocos lista">
-          <label><input type="radio" name="estrutura" value="silo_racao" checked>Silo de ração</label>
+          <label><input type="radio" name="estrutura" value="silo_grande" checked>Silo grande</label>
+          <label><input type="radio" name="estrutura" value="silo_racao">Silo de ração</label>
           <label><input type="radio" name="estrutura" value="elevador_plataforma">Elevador com plataforma</label>
           <label><input type="radio" name="estrutura" value="secador_ventilador">Secador com ventiladores</label>
           <label><input type="radio" name="estrutura" value="peneira_ciclone">Peneira com ciclone</label>
@@ -98,10 +99,16 @@ try { if (localStorage.getItem('tema') === 'light') document.documentElement.dat
   <div class="wrap">
     <div class="abre">
       <span class="rotulo">Estruturas</span>
-      <h2>Seis estruturas em um add-on só</h2>
+      <h2>Sete estruturas em um add-on só</h2>
       <p>Cada uma tem o seu bloco no painel e nasce no cursor 3D. As peças vêm separadas, para você texturizar uma por uma.</p>
     </div>
     <div class="estruturas">
+      <article class="card">
+        <img src="/structure-builder/silo_grande.jpg" width="720" height="480" loading="lazy" alt="Silo grande criado no Blender pelo add-on">
+        <h3>Silo grande</h3>
+        <p>Silo de fundo plano com emendas na parede, telhado com respiros, escada com gaiola e escada no telhado.</p>
+        <ul class="chips"><li>raio</li><li>altura</li><li>inclinação</li><li>montantes</li><li>escadas</li><li>quantidade</li></ul>
+      </article>
       <article class="card">
         <img src="/structure-builder/silo_racao.jpg" width="720" height="480" loading="lazy" alt="Silo de ração criado no Blender pelo add-on">
         <h3>Silo de ração</h3>
@@ -195,7 +202,7 @@ try { if (localStorage.getItem('tema') === 'light') document.documentElement.dat
       <div>
         <a class="marca" href="#topo"><i class="logo"></i>Ian Modding</a>
         <p>Ferramentas gratuitas para quem modela galpões e estruturas de fazenda no Blender.</p>
-        <div class="selos"><span class="cheio">Grátis</span><span>Blender 3.0+</span><span>v1.5.0</span></div>
+        <div class="selos"><span class="cheio">Grátis</span><span>Blender 3.0+</span><span>v1.7.0</span></div>
       </div>
       <nav aria-label="Site">
         <h3 class="rotulo">Site</h3>
